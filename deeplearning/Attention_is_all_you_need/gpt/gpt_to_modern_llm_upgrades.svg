@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1520" viewBox="0 0 1840 1520">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="hdr-amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <linearGradient id="hdr-purple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <linearGradient id="hdr-green" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <linearGradient id="hdr-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#F5F3FF"/>
+    </linearGradient>
+    <linearGradient id="hdr-slate" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrow-org" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D97706" />
+    </marker>
+    <marker id="arrow-grn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-pur" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7C3AED" />
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#E11D48" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1840" height="1520" fill="#FFFFFF" />
+  <text x="36" y="50" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="26" font-weight="700" fill="#0F172A" text-anchor="start">经典 GPT-2 到现代大模型架构演进全景图（GPT-2 → LLaMA / Qwen / DeepSeek）</text>
+  <text x="36" y="80" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">围绕 Decoder-only 核心模块拆解五大工业级升级：归一化、位置编码、前馈网络、KV 显存压缩与稀疏混合专家（MoE）</text>
+  <rect x="1126" y="20" width="682" height="72" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="1142" y="41" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#64748B" text-anchor="start">图例（架构演进语义配色）</text>
+  <rect x="1142" y="56" width="15" height="15" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4" />
+  <text x="1163" y="68" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#92400E" text-anchor="start">经典 GPT-2 基线</text>
+  <rect x="1278" y="56" width="15" height="15" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.4" />
+  <text x="1299" y="68" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#065F46" text-anchor="start">现代 LLM 升级/激活</text>
+  <rect x="1432" y="56" width="15" height="15" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4" />
+  <text x="1453" y="68" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#1E3A8A" text-anchor="start">核心机制 / 共享结构</text>
+  <rect x="1588" y="56" width="15" height="15" rx="4" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.4" />
+  <text x="1609" y="68" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#9F1239" text-anchor="start">移除项 / 瓶颈</text>
+  <rect x="1702.0" y="53.5" width="92" height="20" rx="10.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="1748" y="67.1" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="600" fill="#5B21B6" text-anchor="middle">(B, H, L, d)</text>
+  <line x1="32" y1="106" x2="1808" y2="106" stroke="#E2E8F0" stroke-width="1.2" />
+  <rect x="32" y="122" width="548" height="474" rx="16" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.6" filter="url(#shadow)" />
+  <rect x="33" y="123" width="546" height="44" rx="15" fill="url(#hdr-amber)" stroke="none" stroke-width="1.5" />
+  <rect x="33" y="152" width="546" height="15" rx="0" fill="url(#hdr-amber)" stroke="none" stroke-width="1.5" />
+  <line x1="32" y1="167" x2="580" y2="167" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="50" y="151" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="start">① 归一化升级：LayerNorm → RMSNorm</text>
+  <rect x="432.0" y="133.0" width="132" height="24" rx="12.0" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" />
+  <text x="498.0" y="148.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#065F46" text-anchor="middle">算子提速 10%~20%</text>
+  <rect x="50" y="184" width="512" height="104" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" />
+  <text x="64" y="206" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#92400E" text-anchor="start">经典 GPT-2：LayerNorm（减均值 + 除标准差 + 仿射缩放偏置）</text>
+  <rect x="64" y="216" width="484" height="34" rx="6" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.1" />
+  <text x="76" y="238" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">y = [(x - μ) / √(σ² + ε)] ⊙ γ + β</text>
+  <text x="376" y="238" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11.5" font-weight="600" fill="#64748B" text-anchor="start">μ = (1/d) Σ xᵢ</text>
+  <rect x="69.0" y="258.5" width="174" height="21" rx="10.5" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.2" />
+  <text x="156" y="272.78" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="600" fill="#9F1239" text-anchor="middle">✗ 需先全维归约求均值 μ</text>
+  <rect x="266.0" y="258.5" width="152" height="21" rx="10.5" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.2" />
+  <text x="342" y="272.78" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="600" fill="#9F1239" text-anchor="middle">✗ 额外偏置参数 β</text>
+  <rect x="437.0" y="258.5" width="94" height="21" rx="10.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2" />
+  <text x="484" y="272.672" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="600" fill="#92400E" text-anchor="middle">两次遍历 x</text>
+  <line x1="306.0" y1="288" x2="306.0" y2="326" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-grn)" />
+  <rect x="326.0" y="296.0" width="224" height="22" rx="11.0" fill="#ECFDF5" stroke="#059669" stroke-width="1.2" />
+  <text x="438.0" y="310.78" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="600" fill="#065F46" text-anchor="middle">去中心化平移，仅保留均方根缩放</text>
+  <rect x="50" y="330" width="512" height="108" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" />
+  <text x="64" y="352" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#065F46" text-anchor="start">现代 LLM：RMSNorm（Root Mean Square Normalization）</text>
+  <rect x="64" y="362" width="484" height="38" rx="6" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" />
+  <text x="76" y="386" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="13.5" font-weight="700" fill="#065F46" text-anchor="start">y = [ x / RMS(x) ] ⊙ γ</text>
+  <text x="290" y="386" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="12" font-weight="600" fill="#0F172A" text-anchor="start">RMS(x) = √( (1/d) Σ xᵢ² + ε )</text>
+  <rect x="69.0" y="408.5" width="158" height="21" rx="10.5" fill="#D1FAE5" stroke="#059669" stroke-width="1.2" />
+  <text x="148" y="422.78" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="600" fill="#065F46" text-anchor="middle">✓ 仅需一次平方和归约</text>
+  <rect x="243.0" y="408.5" width="134" height="21" rx="10.5" fill="#D1FAE5" stroke="#059669" stroke-width="1.2" />
+  <text x="310" y="422.78" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="600" fill="#065F46" text-anchor="middle">✓ 零偏置项（省 β）</text>
+  <rect x="396.0" y="408.5" width="136" height="21" rx="10.5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="464" y="422.672" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.2" font-weight="600" fill="#5B21B6" text-anchor="middle">形状保持 (B, L, d)</text>
+  <rect x="50" y="450" width="512" height="134" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+  <text x="64" y="472" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#1E3A8A" text-anchor="start">核心原理与工程收益（为什么现代模型几乎全线切换？）</text>
+  <text x="64" y="495" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="400" fill="#334155" text-anchor="start">• 缩放不变性主导稳定性：研究表明 LayerNorm 有效主要靠 Re-scaling，</text>
+  <text x="74" y="512" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="400" fill="#334155" text-anchor="start">去掉 Re-centering（减均值 μ）后收敛精度与梯度稳定性几乎无损。</text>
+  <text x="64" y="534" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="400" fill="#334155" text-anchor="start">• 显存带宽友好：融合算子（Fused Kernel）减少一次 HBM 读写，归一化</text>
+  <text x="74" y="551" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="600" fill="#065F46" text-anchor="start">耗时降低 10%～20%；LLaMA / Qwen / DeepSeek 均采用 Pre-RMSNorm。</text>
+  <text x="64" y="571" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.7" font-weight="400" fill="#5B21B6" text-anchor="start">• 延伸：Qwen3 等进一步引入 QK-Norm（对 Q、K 做 RMSNorm）防注意力爆炸。</text>
+  <rect x="600" y="122" width="608" height="474" rx="16" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.6" filter="url(#shadow)" />
+  <rect x="601" y="123" width="606" height="44" rx="15" fill="url(#hdr-purple)" stroke="none" stroke-width="1.5" />
+  <rect x="601" y="152" width="606" height="15" rx="0" fill="url(#hdr-purple)" stroke="none" stroke-width="1.5" />
+  <line x1="600" y1="167" x2="1208" y2="167" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="618" y="151" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="start">② 位置编码升级：绝对位置 → 旋转位置编码 RoPE</text>
+  <rect x="1044.0" y="133.0" width="148" height="24" rx="12.0" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="1118.0" y="148.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#5B21B6" text-anchor="middle">点积仅依赖 (m - n)</text>
+  <rect x="618" y="180" width="266" height="52" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3" />
+  <text x="628" y="199" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#92400E" text-anchor="start">GPT-2：可学习绝对位置嵌入</text>
+  <text x="628" y="220" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.8" font-weight="400" fill="#475569" text-anchor="start">TokEmb + PosEmb[0..L-1] (受限max_len)</text>
+  <line x1="886" y1="206" x2="912" y2="206" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrow-pur)" />
+  <rect x="916" y="180" width="274" height="52" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" />
+  <text x="926" y="199" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#065F46" text-anchor="start">现代 LLM：RoPE（直接旋转 Q / K 向量）</text>
+  <text x="926" y="220" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.4" font-weight="400" fill="#334155" text-anchor="start">不加到输入 x；逐对维度旋转角度 m·θᵢ</text>
+  <rect x="618" y="244" width="256" height="224" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+  <text x="630" y="264" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#1E3A8A" text-anchor="start">二维子平面旋转示意（第 i 组维度）</text>
+  <line x1="644" y1="380" x2="836" y2="380" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#arrow-slate)" />
+  <line x1="722" y1="444" x2="722" y2="288" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#arrow-slate)" />
+  <text x="840" y="384" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.8" font-weight="600" fill="#64748B" text-anchor="start">x₂ᵢ</text>
+  <text x="728" y="294" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.8" font-weight="600" fill="#64748B" text-anchor="start">x₂ᵢ₊₁</text>
+  <circle cx="722" cy="380" r="68" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3" />
+  <path d="M 722 380 L 759.3 356.7 A 44 44 0 0 0 711.4 337.3 Z" fill="#EDE9FE" stroke="none" stroke-width="1.6" opacity="0.85" />
+  <path d="M 759.3 356.7 A 44 44 0 0 0 711.4 337.3" fill="none" stroke="#7C3AED" stroke-width="1.8" />
+  <path d="M 748.0 380.0 A 26 26 0 0 0 744.0 366.2" fill="none" stroke="#059669" stroke-width="1.4" />
+  <line x1="722" y1="380" x2="779.667270538637" y2="343.96549003214204" stroke="#059669" stroke-width="2.3" marker-end="url(#arrow-grn)" />
+  <line x1="722" y1="380" x2="705.5493110992226" y2="314.01989061323223" stroke="#2563EB" stroke-width="2.3" marker-end="url(#arrow-blue)" />
+  <circle cx="722" cy="380" r="3" fill="#0F172A" stroke="none" stroke-width="1.5" />
+  <text x="787.667270538637" y="341.96549003214204" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.8" font-weight="700" fill="#065F46" text-anchor="start">kₙ (位置 n)</text>
+  <text x="697.5493110992226" y="308.01989061323223" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.8" font-weight="700" fill="#1E3A8A" text-anchor="end">qₘ (位置 m)</text>
+  <text x="752" y="373" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="700" fill="#059669" text-anchor="start">nθᵢ</text>
+  <text x="737" y="334" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#5B21B6" text-anchor="start">(m-n)θᵢ</text>
+  <text x="630" y="458" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="600" fill="#475569" text-anchor="start">旋转保模长：‖Rₘq‖ = ‖q‖，只改相对夹角</text>
+  <rect x="886" y="244" width="304" height="108" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.4" />
+  <text x="898" y="265" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#5B21B6" text-anchor="start">逐对二维旋转矩阵（无需大矩阵乘法）</text>
+  <rect x="896" y="274" width="284" height="46" rx="6" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.1" />
+  <text x="902" y="292" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.6" font-weight="600" fill="#0F172A" text-anchor="start">qₘ[2i]   = q[2i]cos(mθᵢ)-q[2i+1]sin(mθᵢ)</text>
+  <text x="902" y="310" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.6" font-weight="600" fill="#0F172A" text-anchor="start">qₘ[2i+1] = q[2i]sin(mθᵢ)+q[2i+1]cos(mθᵢ)</text>
+  <text x="898" y="340" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.9" font-weight="600" fill="#475569" text-anchor="start">频率：θᵢ = base^(-2i/d_h)（低维高频，高维低频）</text>
+  <rect x="886" y="362" width="304" height="106" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" />
+  <text x="898" y="383" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A" text-anchor="start">核心性质：绝对旋转 → 相对距离内积</text>
+  <rect x="898" y="392" width="280" height="34" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.1" />
+  <text x="1038.0" y="414" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">(Rₘ q)ᵀ (Rₙ k) = qᵀ Rₙ₋ₘ k</text>
+  <text x="898" y="444" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="400" fill="#334155" text-anchor="start">因旋转矩阵正交：Rₘᵀ Rₙ = Rₙ₋ₘ，注意力分数</text>
+  <text x="898" y="460" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="600" fill="#065F46" text-anchor="start">严格只取决于相对距离 (m - n)，与绝对起点无关。</text>
+  <rect x="618" y="480" width="572" height="100" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+  <text x="632" y="502" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#5B21B6" text-anchor="start">长上下文外推与工程优势（突破 1024 → 128K～1M）</text>
+  <text x="632" y="524" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="400" fill="#334155" text-anchor="start">• 无可学习位置表上限：只需按位置索引实时算 sin/cos（可预缓存），天然支持变长外推。</text>
+  <text x="632" y="544" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="400" fill="#334155" text-anchor="start">• 长文本扩展方案：调大底数 base（10k → 500k/1M，ABF）或配合 NTK / YaRN 频段缩放。</text>
+  <text x="632" y="564" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="400" fill="#334155" text-anchor="start">• 远程衰减：随着 |m-n| 增大，不同频率分量干涉使内积期望自然衰减，契合语言局部性。</text>
+  <rect x="1228" y="122" width="580" height="474" rx="16" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.6" filter="url(#shadow)" />
+  <rect x="1229" y="123" width="578" height="44" rx="15" fill="url(#hdr-green)" stroke="none" stroke-width="1.5" />
+  <rect x="1229" y="152" width="578" height="15" rx="0" fill="url(#hdr-green)" stroke="none" stroke-width="1.5" />
+  <line x1="1228" y1="167" x2="1808" y2="167" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="1246" y="151" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="start">③ 前馈网络升级：GELU FFN → SwiGLU</text>
+  <rect x="1646.0" y="133.0" width="146" height="24" rx="12.0" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" />
+  <text x="1719.0" y="148.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#065F46" text-anchor="middle">隐藏维 d_ff = 8/3 d</text>
+  <rect x="1246" y="180" width="188" height="256" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" />
+  <text x="1340.0" y="200" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.8" font-weight="700" fill="#92400E" text-anchor="middle">经典 GPT-2（2 矩阵）</text>
+  <rect x="1292.0" y="213.0" width="96" height="22" rx="11.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="1340.0" y="227.6" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="600" fill="#5B21B6" text-anchor="middle">x (B, L, d)</text>
+  <line x1="1340.0" y1="235" x2="1340.0" y2="252" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrow-org)" />
+  <rect x="1264" y="256" width="152" height="32" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.3" />
+  <text x="1340.0" y="276" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.8" font-weight="600" fill="#92400E" text-anchor="middle">Linear W₁ (d → 4d)</text>
+  <line x1="1340.0" y1="288" x2="1340.0" y2="303" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrow-org)" />
+  <rect x="1288" y="307" width="104" height="26" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3" />
+  <text x="1340.0" y="324" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#92400E" text-anchor="middle">GELU(·)</text>
+  <line x1="1340.0" y1="333" x2="1340.0" y2="348" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrow-org)" />
+  <rect x="1264" y="352" width="152" height="32" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.3" />
+  <text x="1340.0" y="372" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.8" font-weight="600" fill="#92400E" text-anchor="middle">Linear W₂ (4d → d)</text>
+  <rect x="1260" y="396" width="160" height="28" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.0" />
+  <text x="1340.0" y="414" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#92400E" text-anchor="middle">参数量 = 2·(4d²) = 8d²</text>
+  <line x1="1437" y1="308" x2="1459" y2="308" stroke="#059669" stroke-width="2" marker-end="url(#arrow-grn)" />
+  <rect x="1464" y="180" width="326" height="256" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.7" />
+  <text x="1627.0" y="200" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.8" font-weight="700" fill="#065F46" text-anchor="middle">现代 SwiGLU 门控 FFN（3 矩阵无偏置）</text>
+  <rect x="1579.0" y="211.0" width="96" height="22" rx="11.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="1627.0" y="225.6" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="600" fill="#5B21B6" text-anchor="middle">x (B, L, d)</text>
+  <path d="M 1627.0 233 L 1627.0 242 L 1550 242 L 1550 252" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-grn)" />
+  <path d="M 1627.0 242 L 1704 242 L 1704 252" fill="none" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)" />
+  <rect x="1484" y="256" width="132" height="30" rx="7" fill="#FFFFFF" stroke="#059669" stroke-width="1.4" />
+  <text x="1550" y="275" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#065F46" text-anchor="middle">W_gate (d→d_ff)</text>
+  <line x1="1550" y1="286" x2="1550" y2="298" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-grn)" />
+  <rect x="1496" y="302" width="108" height="25" rx="7" fill="#D1FAE5" stroke="#059669" stroke-width="1.3" />
+  <text x="1550" y="319" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.2" font-weight="700" fill="#065F46" text-anchor="middle">SiLU(z)=z·σ(z)</text>
+  <rect x="1638" y="256" width="132" height="30" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4" />
+  <text x="1704" y="275" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#1E3A8A" text-anchor="middle">W_up (d→d_ff)</text>
+  <line x1="1704" y1="286" x2="1704" y2="298" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+  <rect x="1652" y="302" width="104" height="25" rx="7" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" />
+  <text x="1704" y="319" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="600" fill="#1E3A8A" text-anchor="middle">线性内容支路</text>
+  <path d="M 1550 327 L 1550 348 L 1610.0 348" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-grn)" />
+  <path d="M 1704 327 L 1704 348 L 1644.0 348" fill="none" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)" />
+  <circle cx="1627.0" cy="348" r="13" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8" />
+  <text x="1627.0" y="353" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="700" fill="#5B21B6" text-anchor="middle">⊙</text>
+  <line x1="1627.0" y1="361" x2="1627.0" y2="375" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrow-pur)" />
+  <rect x="1535.0" y="379" width="184" height="30" rx="7" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" />
+  <text x="1627.0" y="398" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#065F46" text-anchor="middle">W_down (d_ff → d)</text>
+  <text x="1627.0" y="425" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#065F46" text-anchor="middle">参数量 = 3·d·d_ff ≈ 8d²（d_ff = 8/3 d）</text>
+  <rect x="1246" y="450" width="544" height="130" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+  <rect x="1258" y="462" width="520" height="32" rx="7" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" />
+  <text x="1518.0" y="483" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="12.2" font-weight="700" fill="#065F46" text-anchor="middle">SwiGLU(x) = [ SiLU(x W_gate) ⊙ (x W_up) ] W_down</text>
+  <text x="1258" y="516" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.1" font-weight="400" fill="#334155" text-anchor="start">• 为什么隐藏维缩到 8/3 d（≈2.67d）？因从 2 矩阵增至 3 矩阵，令 3·d·d_ff = 8d²</text>
+  <text x="1268" y="534" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.1" font-weight="400" fill="#334155" text-anchor="start">即可与经典 4d FFN 保持参数量与计算量相当（常取 128/256 倍数对齐 GPU）。</text>
+  <text x="1258" y="555" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.1" font-weight="400" fill="#334155" text-anchor="start">• 门控信息筛选：SiLU(x W_gate) 充当逐通道软开关，动态放行或抑制 x W_up 特征，</text>
+  <text x="1268" y="572" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.1" font-weight="600" fill="#065F46" text-anchor="start">实证在同等 FLOPs 下困惑度（PPL）更低、收敛更稳。</text>
+  <rect x="32" y="616" width="916" height="646" rx="16" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.6" filter="url(#shadow)" />
+  <rect x="33" y="617" width="914" height="44" rx="15" fill="url(#hdr-blue)" stroke="none" stroke-width="1.5" />
+  <rect x="33" y="646" width="914" height="15" rx="0" fill="url(#hdr-blue)" stroke="none" stroke-width="1.5" />
+  <line x1="32" y1="661" x2="948" y2="661" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="50" y="645" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="start">④ 注意力 KV 显存压缩：MHA → GQA → MLA</text>
+  <rect x="728.0" y="627.0" width="204" height="24" rx="12.0" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2" />
+  <text x="830.0" y="642.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#1E3A8A" text-anchor="middle">攻克 Decode KV Cache 显存墙</text>
+  <rect x="50" y="674" width="880" height="38" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.1" />
+  <text x="64" y="698" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#1E3A8A" text-anchor="start">核心痛点：长上下文 + 大 Batch 自回归解码时，KV Cache 显存占用 = 2 · N_layers · L · H_kv · d_h · 精度字节，访存带宽受限！</text>
+  <rect x="50" y="724" width="260" height="360" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" />
+  <text x="180.0" y="746" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#92400E" text-anchor="middle">MHA（经典多头 · GPT-2）</text>
+  <text x="180.0" y="764" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="middle">H_q = H_kv（1 对 1 独立存储）</text>
+  <text x="59" y="802" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#1E3A8A" text-anchor="start">Q</text>
+  <text x="59" y="874" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#92400E" text-anchor="start">K</text>
+  <text x="59" y="942" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#065F46" text-anchor="start">V</text>
+  <rect x="80" y="786" width="36" height="24" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3" />
+  <text x="98" y="802" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="700" fill="#1E3A8A" text-anchor="middle">Q1</text>
+  <rect x="80" y="858" width="36" height="24" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3" />
+  <text x="98" y="874" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="700" fill="#92400E" text-anchor="middle">K1</text>
+  <rect x="80" y="926" width="36" height="24" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.3" />
+  <text x="98" y="942" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">V1</text>
+  <line x1="98" y1="810" x2="98" y2="858" stroke="#475569" stroke-width="1.4" />
+  <line x1="98" y1="882" x2="98" y2="926" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,2" />
+  <rect x="136" y="786" width="36" height="24" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3" />
+  <text x="154" y="802" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="700" fill="#1E3A8A" text-anchor="middle">Q2</text>
+  <rect x="136" y="858" width="36" height="24" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3" />
+  <text x="154" y="874" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="700" fill="#92400E" text-anchor="middle">K2</text>
+  <rect x="136" y="926" width="36" height="24" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.3" />
+  <text x="154" y="942" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">V2</text>
+  <line x1="154" y1="810" x2="154" y2="858" stroke="#475569" stroke-width="1.4" />
+  <line x1="154" y1="882" x2="154" y2="926" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,2" />
+  <rect x="192" y="786" width="36" height="24" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3" />
+  <text x="210" y="802" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="700" fill="#1E3A8A" text-anchor="middle">Q3</text>
+  <rect x="192" y="858" width="36" height="24" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3" />
+  <text x="210" y="874" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="700" fill="#92400E" text-anchor="middle">K3</text>
+  <rect x="192" y="926" width="36" height="24" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.3" />
+  <text x="210" y="942" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">V3</text>
+  <line x1="210" y1="810" x2="210" y2="858" stroke="#475569" stroke-width="1.4" />
+  <line x1="210" y1="882" x2="210" y2="926" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,2" />
+  <rect x="248" y="786" width="36" height="24" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3" />
+  <text x="266" y="802" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="700" fill="#1E3A8A" text-anchor="middle">Q4</text>
+  <rect x="248" y="858" width="36" height="24" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3" />
+  <text x="266" y="874" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="700" fill="#92400E" text-anchor="middle">K4</text>
+  <rect x="248" y="926" width="36" height="24" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.3" />
+  <text x="266" y="942" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">V4</text>
+  <line x1="266" y1="810" x2="266" y2="858" stroke="#475569" stroke-width="1.4" />
+  <line x1="266" y1="882" x2="266" y2="926" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,2" />
+  <rect x="74" y="850" width="226" height="108" rx="8" fill="none" stroke="#E11D48" stroke-width="1.4" stroke-dasharray="5,3" />
+  <text x="180.0" y="974" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="700" fill="#9F1239" text-anchor="middle">KV Cache 需存全部 4 组 K + V</text>
+  <rect x="64" y="988" width="232" height="82" rx="7" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.1" />
+  <text x="180.0" y="1008" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#92400E" text-anchor="middle">显存开销：1×（基线）</text>
+  <text x="74" y="1029" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="400" fill="#334155" text-anchor="start">• 每个头独享 K/V，表达力强</text>
+  <text x="74" y="1048" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="400" fill="#9F1239" text-anchor="start">• 70B 级模型长序列下显存告急</text>
+  <text x="74" y="1064" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="start">• 例：GPT-2 / GPT-3 / LLaMA-1</text>
+  <line x1="312" y1="889" x2="330" y2="889" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-grn)" />
+  <rect x="334" y="724" width="286" height="360" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6" />
+  <text x="477.0" y="746" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.8" font-weight="700" fill="#065F46" text-anchor="middle">GQA（分组查询 · LLaMA-3/Qwen3）</text>
+  <text x="477.0" y="764" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="400" fill="#065F46" text-anchor="middle">8 个 Q 头分 2 组 → 共享 2 组 K/V</text>
+  <text x="344" y="802" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#1E3A8A" text-anchor="start">Q</text>
+  <text x="344" y="874" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#92400E" text-anchor="start">K</text>
+  <text x="344" y="942" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#065F46" text-anchor="start">V</text>
+  <rect x="355" y="782" width="114" height="32" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.0" stroke-dasharray="3,2" />
+  <rect x="485" y="782" width="114" height="32" rx="6" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.0" stroke-dasharray="3,2" />
+  <rect x="358.0" y="786" width="24" height="24" rx="4" fill="#DBEAFE" stroke="#0284C7" stroke-width="1.2" />
+  <text x="370" y="802" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#0369A1" text-anchor="middle">Q1</text>
+  <line x1="370" y1="810" x2="412.0" y2="858" stroke="#0284C7" stroke-width="1.35" />
+  <rect x="386.0" y="786" width="24" height="24" rx="4" fill="#DBEAFE" stroke="#0284C7" stroke-width="1.2" />
+  <text x="398" y="802" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#0369A1" text-anchor="middle">Q2</text>
+  <line x1="398" y1="810" x2="412.0" y2="858" stroke="#0284C7" stroke-width="1.35" />
+  <rect x="414.0" y="786" width="24" height="24" rx="4" fill="#DBEAFE" stroke="#0284C7" stroke-width="1.2" />
+  <text x="426" y="802" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#0369A1" text-anchor="middle">Q3</text>
+  <line x1="426" y1="810" x2="412.0" y2="858" stroke="#0284C7" stroke-width="1.35" />
+  <rect x="442.0" y="786" width="24" height="24" rx="4" fill="#DBEAFE" stroke="#0284C7" stroke-width="1.2" />
+  <text x="454" y="802" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#0369A1" text-anchor="middle">Q4</text>
+  <line x1="454" y1="810" x2="412.0" y2="858" stroke="#0284C7" stroke-width="1.35" />
+  <rect x="488.0" y="786" width="24" height="24" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.2" />
+  <text x="500" y="802" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#3730A3" text-anchor="middle">Q5</text>
+  <line x1="500" y1="810" x2="542.0" y2="858" stroke="#4F46E5" stroke-width="1.35" />
+  <rect x="516.0" y="786" width="24" height="24" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.2" />
+  <text x="528" y="802" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#3730A3" text-anchor="middle">Q6</text>
+  <line x1="528" y1="810" x2="542.0" y2="858" stroke="#4F46E5" stroke-width="1.35" />
+  <rect x="544.0" y="786" width="24" height="24" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.2" />
+  <text x="556" y="802" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#3730A3" text-anchor="middle">Q7</text>
+  <line x1="556" y1="810" x2="542.0" y2="858" stroke="#4F46E5" stroke-width="1.35" />
+  <rect x="572.0" y="786" width="24" height="24" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.2" />
+  <text x="584" y="802" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#3730A3" text-anchor="middle">Q8</text>
+  <line x1="584" y1="810" x2="542.0" y2="858" stroke="#4F46E5" stroke-width="1.35" />
+  <rect x="380.0" y="858" width="64" height="24" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+  <text x="412.0" y="874" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.8" font-weight="700" fill="#92400E" text-anchor="middle">共享 K_g1</text>
+  <rect x="380.0" y="926" width="64" height="24" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.5" />
+  <text x="412.0" y="942" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.8" font-weight="700" fill="#065F46" text-anchor="middle">共享 V_g1</text>
+  <line x1="412.0" y1="882" x2="412.0" y2="926" stroke="#0284C7" stroke-width="1.3" stroke-dasharray="3,2" />
+  <rect x="510.0" y="858" width="64" height="24" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+  <text x="542.0" y="874" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.8" font-weight="700" fill="#92400E" text-anchor="middle">共享 K_g2</text>
+  <rect x="510.0" y="926" width="64" height="24" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.5" />
+  <text x="542.0" y="942" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.8" font-weight="700" fill="#065F46" text-anchor="middle">共享 V_g2</text>
+  <line x1="542.0" y1="882" x2="542.0" y2="926" stroke="#4F46E5" stroke-width="1.3" stroke-dasharray="3,2" />
+  <rect x="360" y="850" width="248" height="108" rx="8" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="5,3" />
+  <text x="477.0" y="974" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="700" fill="#065F46" text-anchor="middle">KV Cache 体积直降 G = H_q / H_kv 倍</text>
+  <rect x="348" y="988" width="258" height="82" rx="7" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" />
+  <text x="477.0" y="1008" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#065F46" text-anchor="middle">KV Cache 降 4× ～ 8×（主流标配）</text>
+  <text x="356" y="1029" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.0" font-weight="400" fill="#334155" text-anchor="start">• LLaMA-3 70B：64 Q头 / 8 KV头 → 降 8×</text>
+  <text x="356" y="1048" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="400" fill="#334155" text-anchor="start">• 精度几乎持平 MHA，吞吐逼近 MQA</text>
+  <text x="356" y="1064" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.1" font-weight="400" fill="#64748B" text-anchor="start">• 边界：G=1 即 MHA，H_kv=1 即 MQA</text>
+  <line x1="622" y1="889" x2="640" y2="889" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arrow-pur)" />
+  <rect x="644" y="724" width="308" height="360" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6" />
+  <text x="798.0" y="746" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.8" font-weight="700" fill="#5B21B6" text-anchor="middle">MLA（多头潜在注意力 · DeepSeek）</text>
+  <text x="798.0" y="764" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="400" fill="#5B21B6" text-anchor="middle">低秩联合压缩 K/V 为窄潜在向量</text>
+  <rect x="731.0" y="778.5" width="134" height="23" rx="11.5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" />
+  <text x="798.0" y="793.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#1E3A8A" text-anchor="middle">隐状态 h_t (d)</text>
+  <path d="M 774.0 802 L 742.0 822" fill="none" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrow-pur)" />
+  <path d="M 830.0 802 L 886.0 822" fill="none" stroke="#0284C7" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+  <rect x="662" y="826" width="168" height="26" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.3" />
+  <text x="746" y="843" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#5B21B6" text-anchor="middle">降维投影 W^(DKV)</text>
+  <line x1="746" y1="852" x2="746" y2="868" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrow-pur)" />
+  <rect x="658" y="870" width="280" height="44" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,3" />
+  <rect x="666" y="878" width="158" height="28" rx="6" fill="#7C3AED" stroke="none" stroke-width="1.5" />
+  <text x="745" y="896" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">仅缓存 c_t^(KV) (d_c)</text>
+  <rect x="832" y="878" width="98" height="28" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.3" />
+  <text x="881" y="896" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.8" font-weight="700" fill="#0369A1" text-anchor="middle">+ k_t^R (RoPE)</text>
+  <rect x="838" y="826" width="94" height="26" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.2" />
+  <text x="885" y="843" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="600" fill="#0369A1" text-anchor="middle">解耦 RoPE 支路</text>
+  <line x1="885" y1="852" x2="885" y2="876" stroke="#0284C7" stroke-width="1.4" marker-end="url(#arrow-blue)" />
+  <line x1="746" y1="914" x2="718" y2="934" stroke="#7C3AED" stroke-width="1.5" marker-end="url(#arrow-pur)" />
+  <line x1="746" y1="914" x2="828" y2="934" stroke="#7C3AED" stroke-width="1.5" marker-end="url(#arrow-pur)" />
+  <rect x="662" y="936" width="124" height="38" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2" />
+  <text x="724" y="952" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="600" fill="#92400E" text-anchor="middle">升维 W^(UK) 还原 K</text>
+  <text x="724" y="968" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="9.4" font-weight="600" fill="#5B21B6" text-anchor="middle">(推理吸收进 W_Q)</text>
+  <rect x="796" y="936" width="138" height="38" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" />
+  <text x="865" y="952" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="600" fill="#065F46" text-anchor="middle">升维 W^(UV) 还原 V</text>
+  <text x="865" y="968" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="9.4" font-weight="600" fill="#5B21B6" text-anchor="middle">(推理吸收进 W_O)</text>
+  <rect x="658" y="988" width="280" height="82" rx="7" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2" />
+  <text x="798.0" y="1008" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#5B21B6" text-anchor="middle">KV Cache 压缩 90%+（~15×）</text>
+  <text x="668" y="1029" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.3" font-weight="400" fill="#334155" text-anchor="start">• DeepSeek-V3：d_c=512 + d_R=64（极窄）</text>
+  <text x="668" y="1048" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.3" font-weight="400" fill="#334155" text-anchor="start">• 矩阵吸收：不显式展开 K/V，计算零膨胀</text>
+  <text x="668" y="1064" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="start">• 解耦 RoPE 解决旋转与矩阵吸收冲突</text>
+  <rect x="50" y="1098" width="880" height="148" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+  <rect x="51" y="1099" width="878" height="30" rx="9" fill="#F1F5F9" stroke="none" stroke-width="1.5" />
+  <rect x="51" y="1118" width="878" height="11" rx="0" fill="#F1F5F9" stroke="none" stroke-width="1.5" />
+  <line x1="50" y1="1129" x2="930" y2="1129" stroke="#CBD5E1" stroke-width="1.1" />
+  <text x="66" y="1118" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">注意力方案</text>
+  <text x="198" y="1118" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">每 token 每层 KV 缓存公式</text>
+  <text x="484" y="1118" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">相对 MHA 压缩比</text>
+  <text x="658" y="1118" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">表达力与代表模型</text>
+  <text x="66" y="1153" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.3" font-weight="700" fill="#92400E" text-anchor="start">MHA（多头）</text>
+  <text x="198" y="1153" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="600" fill="#0F172A" text-anchor="start">2 · H_q · d_h</text>
+  <text x="484" y="1153" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#92400E" text-anchor="start">1×（基线，显存最大）</text>
+  <text x="658" y="1153" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">无损；GPT-2 / GPT-3 / LLaMA-1</text>
+  <line x1="60" y1="1167" x2="920" y2="1167" stroke="#E2E8F0" stroke-width="1.0" />
+  <text x="66" y="1191" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.3" font-weight="700" fill="#065F46" text-anchor="start">GQA（分组）</text>
+  <text x="198" y="1191" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="600" fill="#0F172A" text-anchor="start">2 · H_kv · d_h  (H_kv ≪ H_q)</text>
+  <text x="484" y="1191" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#065F46" text-anchor="start">降 4× ～ 8×</text>
+  <text x="658" y="1191" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">几乎无损；LLaMA-3 / Qwen2.5 / Qwen3</text>
+  <line x1="60" y1="1205" x2="920" y2="1205" stroke="#E2E8F0" stroke-width="1.0" />
+  <text x="66" y="1229" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.3" font-weight="700" fill="#5B21B6" text-anchor="start">MLA（潜在）</text>
+  <text x="198" y="1229" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="600" fill="#0F172A" text-anchor="start">d_c + d_R  (低秩潜向量 + 解耦RoPE)</text>
+  <text x="484" y="1229" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#5B21B6" text-anchor="start">降 90%+（~15×）</text>
+  <text x="658" y="1229" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">反超 MHA；DeepSeek-V2 / V3 / R1</text>
+  <rect x="968" y="616" width="840" height="646" rx="16" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.6" filter="url(#shadow)" />
+  <rect x="969" y="617" width="838" height="44" rx="15" fill="url(#hdr-green)" stroke="none" stroke-width="1.5" />
+  <rect x="969" y="646" width="838" height="15" rx="0" fill="url(#hdr-green)" stroke="none" stroke-width="1.5" />
+  <line x1="968" y1="661" x2="1808" y2="661" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="986" y="645" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="start">⑤ 稀疏混合专家（Dense FFN → MoE）与线性注意力延伸</text>
+  <rect x="1626.0" y="627.0" width="166" height="24" rx="12.0" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" />
+  <text x="1709.0" y="642.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#065F46" text-anchor="middle">大总容量 / 小激活算力</text>
+  <rect x="986" y="676" width="162" height="332" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" />
+  <text x="1067.0" y="698" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#92400E" text-anchor="middle">经典 Dense FFN</text>
+  <text x="1067.0" y="716" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="400" fill="#92400E" text-anchor="middle">100% 参数全激活</text>
+  <rect x="1010.0" y="736.0" width="114" height="24" rx="12.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="1067.0" y="751.672" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.2" font-weight="600" fill="#5B21B6" text-anchor="middle">Token x_t (d)</text>
+  <line x1="1067.0" y1="760" x2="1067.0" y2="790" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrow-org)" />
+  <rect x="1004" y="794" width="126" height="98" rx="9" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6" />
+  <text x="1067.0" y="826" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#92400E" text-anchor="middle">单一巨型 FFN</text>
+  <text x="1067.0" y="848" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="400" fill="#475569" text-anchor="middle">所有 token 走同一组</text>
+  <text x="1067.0" y="866" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="400" fill="#475569" text-anchor="middle">全部权重参数</text>
+  <line x1="1067.0" y1="892" x2="1067.0" y2="922" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrow-org)" />
+  <rect x="1010.0" y="924.0" width="114" height="24" rx="12.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="1067.0" y="939.672" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.2" font-weight="600" fill="#5B21B6" text-anchor="middle">输出 y_t (d)</text>
+  <text x="1067.0" y="974" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="600" fill="#9F1239" text-anchor="middle">容量 ↑ 必导致</text>
+  <text x="1067.0" y="992" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="700" fill="#9F1239" text-anchor="middle">推理 FLOPs 线性 ↑</text>
+  <line x1="1150" y1="842" x2="1170" y2="842" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-grn)" />
+  <rect x="1174" y="676" width="616" height="332" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6" />
+  <text x="1190" y="698" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12.2" font-weight="700" fill="#065F46" text-anchor="start">现代稀疏 MoE 层（Router Top-K Gate 按 Token 动态路由）</text>
+  <rect x="1631.0" y="684.5" width="146" height="21" rx="10.5" fill="#D1FAE5" stroke="#059669" stroke-width="1.2" />
+  <text x="1704" y="698.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">每 token 仅激活 Top-K</text>
+  <rect x="1188.0" y="826.0" width="108" height="28" rx="14.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="1242" y="843.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#5B21B6" text-anchor="middle">Token x_t (d)</text>
+  <line x1="1296" y1="840" x2="1320" y2="840" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+  <rect x="1322" y="794" width="128" height="92" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6" />
+  <text x="1386.0" y="816" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">Router 门控</text>
+  <text x="1386.0" y="836" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">s = x_t · W_r</text>
+  <text x="1386.0" y="854" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.2" font-weight="600" fill="#1E3A8A" text-anchor="middle">g = Softmax(</text>
+  <text x="1386.0" y="870" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.2" font-weight="600" fill="#1E3A8A" text-anchor="middle">   TopK(s) )</text>
+  <rect x="1508" y="722" width="146" height="36" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3" />
+  <text x="1581.0" y="744.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="500" fill="#94A3B8" text-anchor="middle">Expert 1 (未选中)</text>
+  <path d="M 1450 840 C 1472 840, 1486 740.0, 1505 740.0" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="3,3" />
+  <rect x="1508" y="768" width="146" height="36" rx="7" fill="#D1FAE5" stroke="#059669" stroke-width="1.8" />
+  <text x="1581.0" y="790.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.8" font-weight="700" fill="#065F46" text-anchor="middle">Expert 2 (激活 ★)</text>
+  <path d="M 1450 840 C 1476 840, 1482 786.0, 1505 786.0" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-grn)" />
+  <rect x="1455" y="790.0" width="48" height="16" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.0" />
+  <text x="1479" y="801.5" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#065F46" text-anchor="middle">g₂=0.62</text>
+  <path d="M 1654 786.0 C 1676 786.0, 1690 840, 1702 840" fill="none" stroke="#059669" stroke-width="2.0" marker-end="url(#arrow-grn)" />
+  <rect x="1508" y="814" width="146" height="36" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3" />
+  <text x="1581.0" y="836.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="500" fill="#94A3B8" text-anchor="middle">Expert 3 (未选中)</text>
+  <path d="M 1450 840 C 1472 840, 1486 832.0, 1505 832.0" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="3,3" />
+  <rect x="1508" y="860" width="146" height="36" rx="7" fill="#D1FAE5" stroke="#059669" stroke-width="1.8" />
+  <text x="1581.0" y="882.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.8" font-weight="700" fill="#065F46" text-anchor="middle">Expert 4 (激活 ★)</text>
+  <path d="M 1450 840 C 1476 840, 1482 878.0, 1505 878.0" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-grn)" />
+  <rect x="1455" y="862.0" width="48" height="16" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.0" />
+  <text x="1479" y="873.5" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#065F46" text-anchor="middle">g₄=0.38</text>
+  <path d="M 1654 878.0 C 1676 878.0, 1690 840, 1702 840" fill="none" stroke="#059669" stroke-width="2.0" marker-end="url(#arrow-grn)" />
+  <rect x="1508" y="906" width="146" height="36" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3" />
+  <text x="1581.0" y="928.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="500" fill="#94A3B8" text-anchor="middle">… Expert N (休眠)</text>
+  <path d="M 1450 840 C 1472 840, 1486 924.0, 1505 924.0" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="3,3" />
+  <rect x="1508" y="954" width="146" height="30" rx="7" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="4,2" />
+  <text x="1581.0" y="973" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="700" fill="#1E3A8A" text-anchor="middle">共享专家 (常驻 · 可选)</text>
+  <path d="M 1210 854 L 1210 969 L 1505 969" fill="none" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#arrow-blue)" />
+  <path d="M 1654 969 L 1722 969 L 1722 860" fill="none" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#arrow-blue)" />
+  <circle cx="1722" cy="840" r="18" fill="#FFFFFF" stroke="#059669" stroke-width="2.0" />
+  <text x="1722" y="845" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#065F46" text-anchor="middle">Σ</text>
+  <text x="1722" y="814" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">加权汇总</text>
+  <text x="1722" y="876" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">Σ gᵢ·Eᵢ(x)</text>
+  <line x1="1740" y1="840" x2="1764" y2="840" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-grn)" />
+  <text x="1768" y="844" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#5B21B6" text-anchor="start">y_t</text>
+  <rect x="1222" y="902" width="250" height="38" rx="7" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.1" />
+  <text x="1232" y="918" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.1" font-weight="700" fill="#065F46" text-anchor="start">训练要点：负载均衡约束（Aux Loss）</text>
+  <text x="1232" y="933" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">防所有 token 扎堆少数专家（路由坍缩）</text>
+  <rect x="986" y="1022" width="804" height="108" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.4" />
+  <text x="1002" y="1044" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#065F46" text-anchor="start">工业级 MoE 稀疏激活实例（极高“知识容量 / 推理算力”性价比）</text>
+  <rect x="1000.0" y="1054" width="252.0" height="64" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.3" />
+  <text x="1012.0" y="1072" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#065F46" text-anchor="start">Qwen3-30B-A3B</text>
+  <text x="1012.0" y="1091" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">30.5B 总容量 / 仅激活 3.3B</text>
+  <text x="1012.0" y="1108" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="start">128 专家每次选 Top-8（~10.8% 激活）</text>
+  <rect x="1262.0" y="1054" width="252.0" height="64" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3" />
+  <text x="1274.0" y="1072" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#1E3A8A" text-anchor="start">Qwen3.5-35B-A3B ★</text>
+  <text x="1274.0" y="1091" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">35B 总容量 / 仅激活 3B</text>
+  <text x="1274.0" y="1108" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="start">更高稀疏比（~8.6% 激活），端侧级吞吐</text>
+  <rect x="1524.0" y="1054" width="252.0" height="64" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3" />
+  <text x="1536.0" y="1072" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#5B21B6" text-anchor="start">DeepSeek-V3</text>
+  <text x="1536.0" y="1091" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">671B 总容量 / 仅激活 37B</text>
+  <text x="1536.0" y="1108" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="start">256 细粒度路由专家 + 1 共享专家</text>
+  <rect x="986" y="1142" width="804" height="104" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" />
+  <rect x="1001.0" y="1153.0" width="138" height="22" rx="11.0" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="1070" y="1167.78" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">前沿架构延伸注记</text>
+  <text x="1150" y="1169" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#5B21B6" text-anchor="start">Qwen3.5 混合线性注意力：Gated DeltaNet + Full Attention（3 : 1 混合堆叠）</text>
+  <text x="1002" y="1194" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">• 痛点突破：即便用 GQA + MoE，全层 Softmax 注意力的 KV Cache 仍随上下文长度 L 线性增长、Prefill 仍为 O(L²)。</text>
+  <text x="1002" y="1214" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">• Gated DeltaNet 线性层：以固定大小递归状态矩阵 S_t 增量更新（类似带门控的 Delta 规则），单步解码显存 O(1) 恒定。</text>
+  <text x="1002" y="1234" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.9" font-weight="600" fill="#1E3A8A" text-anchor="start">• 3:1 黄金配比：每 3 层 Gated DeltaNet 高吞吐压缩长上下文 + 1 层标准 GQA 保障精准回忆（大海捞针检索）。</text>
+  <rect x="32" y="1280" width="1776" height="212" rx="16" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.6" filter="url(#shadow)" />
+  <rect x="33" y="1281" width="1774" height="44" rx="15" fill="url(#hdr-slate)" stroke="none" stroke-width="1.5" />
+  <rect x="33" y="1310" width="1774" height="15" rx="0" fill="url(#hdr-slate)" stroke="none" stroke-width="1.5" />
+  <line x1="32" y1="1325" x2="1808" y2="1325" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="50" y="1309" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="start">架构演进速查对照表：经典 GPT-2 vs 代表性现代开源大模型（五大模块全貌）</text>
+  <rect x="1636.0" y="1291.0" width="156" height="24" rx="12.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" />
+  <text x="1714.0" y="1306.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">从教学基线到工业前沿</text>
+  <rect x="50" y="1334" width="1740" height="144" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+  <rect x="51" y="1335" width="1738" height="26" rx="7" fill="#F1F5F9" stroke="none" stroke-width="1.5" />
+  <rect x="51" y="1350" width="1738" height="11" rx="0" fill="#F1F5F9" stroke="none" stroke-width="1.5" />
+  <line x1="50" y1="1361" x2="1790" y2="1361" stroke="#CBD5E1" stroke-width="1.1" />
+  <text x="66" y="1352" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">代表模型</text>
+  <text x="290" y="1352" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">① 归一化层</text>
+  <text x="530" y="1352" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">② 位置编码</text>
+  <text x="810" y="1352" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">③ 前馈网络 FFN</text>
+  <text x="1090" y="1352" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">④ 注意力与 KV 压缩</text>
+  <text x="1440" y="1352" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">⑤ 稀疏激活 / 前沿特性</text>
+  <rect x="51" y="1361.5" width="1738" height="22.2" rx="0" fill="#FFFBEB" stroke="none" stroke-width="1.5" />
+  <text x="66" y="1377.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.8" font-weight="700" fill="#92400E" text-anchor="start">GPT-2 (2019 · 本章代码基线)</text>
+  <text x="290" y="1377.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="400" fill="#334155" text-anchor="start">Pre-LN (LayerNorm)</text>
+  <text x="530" y="1377.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="400" fill="#334155" text-anchor="start">可学习绝对位置 (≤1024)</text>
+  <text x="810" y="1377.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="400" fill="#334155" text-anchor="start">GELU 2 层 FFN (4d)</text>
+  <text x="1090" y="1377.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="600" fill="#0F172A" text-anchor="start">标准 MHA (1× KV Cache)</text>
+  <text x="1440" y="1377.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="600" fill="#92400E" text-anchor="start">稠密 Dense（100% 激活）</text>
+  <line x1="58" y1="1384.2" x2="1782" y2="1384.2" stroke="#E2E8F0" stroke-width="0.9" />
+  <text x="66" y="1400.2" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.8" font-weight="700" fill="#1E3A8A" text-anchor="start">LLaMA-3 (2024 · 现代稠密标杆)</text>
+  <text x="290" y="1400.2" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="400" fill="#334155" text-anchor="start">Pre-RMSNorm</text>
+  <text x="530" y="1400.2" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="400" fill="#334155" text-anchor="start">RoPE (base=500k, 长窗)</text>
+  <text x="810" y="1400.2" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="400" fill="#334155" text-anchor="start">SwiGLU (d_ff ≈ 8/3 d)</text>
+  <text x="1090" y="1400.2" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="600" fill="#0F172A" text-anchor="start">GQA（降 4×～8× KV）</text>
+  <text x="1440" y="1400.2" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="600" fill="#1E3A8A" text-anchor="start">稠密 Dense（8B / 70B / 405B）</text>
+  <rect x="51" y="1407.9" width="1738" height="22.2" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5" />
+  <line x1="58" y1="1407.4" x2="1782" y2="1407.4" stroke="#E2E8F0" stroke-width="0.9" />
+  <text x="66" y="1423.4" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.8" font-weight="700" fill="#065F46" text-anchor="start">Qwen3-30B-A3B (2025)</text>
+  <text x="290" y="1423.4" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="400" fill="#334155" text-anchor="start">Pre-RMSNorm + QK-Norm</text>
+  <text x="530" y="1423.4" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="400" fill="#334155" text-anchor="start">RoPE + YaRN 外推</text>
+  <text x="810" y="1423.4" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="400" fill="#334155" text-anchor="start">SwiGLU</text>
+  <text x="1090" y="1423.4" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="600" fill="#0F172A" text-anchor="start">GQA（高吞吐分组缓存）</text>
+  <text x="1440" y="1423.4" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="600" fill="#065F46" text-anchor="start">MoE：30.5B 总容量 / 3.3B 激活</text>
+  <rect x="51" y="1431.1" width="1738" height="22.2" rx="0" fill="#ECFDF5" stroke="none" stroke-width="1.5" />
+  <line x1="58" y1="1430.6" x2="1782" y2="1430.6" stroke="#E2E8F0" stroke-width="0.9" />
+  <text x="66" y="1446.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.8" font-weight="700" fill="#065F46" text-anchor="start">Qwen3.5-35B-A3B (2026)</text>
+  <text x="290" y="1446.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="400" fill="#334155" text-anchor="start">Pre-RMSNorm</text>
+  <text x="530" y="1446.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="400" fill="#334155" text-anchor="start">部分旋转 RoPE</text>
+  <text x="810" y="1446.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="400" fill="#334155" text-anchor="start">SwiGLU</text>
+  <text x="1090" y="1446.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="600" fill="#0F172A" text-anchor="start">GQA + Gated DeltaNet (3:1 混合)</text>
+  <text x="1440" y="1446.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="600" fill="#065F46" text-anchor="start">高稀疏 MoE：35B 总容量 / 3B 激活</text>
+  <rect x="51" y="1454.3" width="1738" height="22.2" rx="0" fill="#F5F3FF" stroke="none" stroke-width="1.5" />
+  <line x1="58" y1="1453.8" x2="1782" y2="1453.8" stroke="#E2E8F0" stroke-width="0.9" />
+  <text x="66" y="1469.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.8" font-weight="700" fill="#5B21B6" text-anchor="start">DeepSeek-V3 (671B)</text>
+  <text x="290" y="1469.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="400" fill="#334155" text-anchor="start">Pre-RMSNorm</text>
+  <text x="530" y="1469.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="400" fill="#334155" text-anchor="start">解耦 RoPE（适配 MLA）</text>
+  <text x="810" y="1469.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="400" fill="#334155" text-anchor="start">SwiGLU</text>
+  <text x="1090" y="1469.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="600" fill="#0F172A" text-anchor="start">MLA 低秩潜向量（降 90%+ KV）</text>
+  <text x="1440" y="1469.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.6" font-weight="600" fill="#5B21B6" text-anchor="start">MoE：671B 总容量 / 37B 激活 + 共享专家</text>
+</svg>
