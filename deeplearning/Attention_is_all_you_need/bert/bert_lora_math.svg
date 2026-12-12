@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1500" viewBox="0 0 1840 1500">
+  <defs>
+  <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+  <linearGradient id="hdr-blue" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#EFF6FF"/><stop offset="100%" stop-color="#F8FAFC"/></linearGradient>
+  <linearGradient id="hdr-amber" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFFBEB"/><stop offset="100%" stop-color="#EFF6FF"/></linearGradient>
+  <linearGradient id="hdr-green" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#ECFDF5"/><stop offset="100%" stop-color="#EFF6FF"/></linearGradient>
+  <linearGradient id="hdr-rose" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFF1F2"/><stop offset="100%" stop-color="#FFFBEB"/></linearGradient>
+  <linearGradient id="hdr-purple" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#F5F3FF"/><stop offset="100%" stop-color="#EFF6FF"/></linearGradient>
+  <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569" /></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB" /></marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D97706" /></marker>
+  <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669" /></marker>
+  <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#E11D48" /></marker>
+  <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7C3AED" /></marker>
+  </defs>
+  <rect x="0" y="0" width="1840" height="1500" fill="#FFFFFF" />
+  <text x="36" y="50" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="26" font-weight="700" fill="#0F172A" text-anchor="start">LoRA 数学原理与核心推导图（Low-Rank Adaptation Math）</text>
+  <text x="36" y="80" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">拆解五大核心原理：本征低秩分解 · 乘法结合律复杂度 · 反向链式法则与非对称初始化 · α/r 尺度稳定 · 线性分配律无损合并</text>
+  <rect x="1090" y="20" width="718" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="1106" y="42" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#64748B" text-anchor="start">图例（矩阵与公式配色）</text>
+  <rect x="1106" y="56" width="16" height="16" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" />
+  <text x="1128" y="69" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#1E3A8A" text-anchor="start">冻结权重 W₀</text>
+  <rect x="1236" y="56" width="16" height="16" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+  <text x="1258" y="69" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#92400E" text-anchor="start">低秩因子 B / A</text>
+  <rect x="1378" y="56" width="16" height="16" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.5" />
+  <text x="1400" y="69" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#065F46" text-anchor="start">正确方案 / 合并态</text>
+  <rect x="1538" y="56" width="16" height="16" rx="4" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.5" />
+  <text x="1560" y="69" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#BE123C" text-anchor="start">梯度推导 / 死锁反例</text>
+  <rect x="1705.0" y="54.0" width="86" height="20" rx="10.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="1748" y="67.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#5B21B6" text-anchor="middle">(d_out, r)</text>
+  <line x1="32" y1="110" x2="1808" y2="110" stroke="#E2E8F0" stroke-width="1.2" />
+  <rect x="32" y="126" width="892" height="460" rx="16" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.6" filter="url(#shadow)" />
+  <rect x="33" y="127" width="890" height="46" rx="15" fill="url(#hdr-amber)" stroke="none" stroke-width="0" />
+  <rect x="33" y="158" width="890" height="15" rx="0" fill="url(#hdr-amber)" stroke="none" stroke-width="0" />
+  <line x1="32" y1="173" x2="924" y2="173" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="52" y="156" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">原理 1：本征低秩假设与矩阵分解（为什么只需极少参数）</text>
+  <rect x="734.0" y="138.0" width="172" height="24" rx="12.0" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2" />
+  <text x="820.0" y="153.96" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="600" fill="#92400E" text-anchor="middle">ΔW = B · A,  rank ≤ r</text>
+  <rect x="62" y="208" width="124" height="124" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" />
+  <text x="124" y="266" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="22" font-weight="700" fill="#1E3A8A" text-anchor="middle">W₀</text>
+  <text x="124" y="290" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="400" fill="#1E40AF" text-anchor="middle">冻结预训练权重</text>
+  <rect x="69.0" y="337.0" width="110" height="22" rx="11.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="124" y="351.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#5B21B6" text-anchor="middle">(d_out, d_in)</text>
+  <text x="212" y="278" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="24" font-weight="700" fill="#0F172A" text-anchor="middle">+</text>
+  <rect x="240" y="208" width="42" height="124" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" />
+  <text x="261" y="266" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="20" font-weight="700" fill="#92400E" text-anchor="middle">B</text>
+  <text x="261" y="286" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="600" fill="#B45309" text-anchor="middle">B=0</text>
+  <rect x="218.0" y="337.0" width="86" height="22" rx="11.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="261" y="351.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#5B21B6" text-anchor="middle">(d_out, r)</text>
+  <text x="308" y="276" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="22" font-weight="700" fill="#D97706" text-anchor="middle">×</text>
+  <rect x="334" y="250" width="124" height="42" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" />
+  <text x="396" y="276" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#92400E" text-anchor="middle">A  (~Kaiming)</text>
+  <rect x="353.0" y="303.0" width="86" height="22" rx="11.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="396" y="317.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#5B21B6" text-anchor="middle">(r, d_in)</text>
+  <text x="396" y="240" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#B45309" text-anchor="middle">瓶颈秩 r ≪ d</text>
+  <text x="486" y="278" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="24" font-weight="700" fill="#0F172A" text-anchor="middle">=</text>
+  <rect x="514" y="208" width="134" height="124" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" />
+  <text x="581" y="256" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="17" font-weight="700" fill="#065F46" text-anchor="middle">W₀ + ΔW</text>
+  <text x="581" y="282" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11.5" font-weight="600" fill="#047857" text-anchor="middle">ΔW = (α/r) · BA</text>
+  <text x="581" y="306" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#D97706" text-anchor="middle">rank(ΔW) ≤ r</text>
+  <rect x="526.0" y="337.0" width="110" height="22" rx="11.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="581" y="351.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#5B21B6" text-anchor="middle">(d_out, d_in)</text>
+  <rect x="668" y="198" width="234" height="168" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+  <text x="682" y="222" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start">为什么低秩足够表达微调？</text>
+  <text x="682" y="244" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">预训练权重 W₀ 已学满通用语言</text>
+  <text x="682" y="264" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">能力，适配特定下游任务时，所需</text>
+  <text x="682" y="284" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">增量 ΔW 实际落在极低维的</text>
+  <text x="682" y="304" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#B45309" text-anchor="start">“本征子空间”内（Intrinsic Rank）。</text>
+  <text x="682" y="330" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="700" fill="#5B21B6" text-anchor="start">单层参数压缩比：</text>
+  <text x="682" y="350" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#5B21B6" text-anchor="start">r·(d_in + d_out) / (d_in·d_out)</text>
+  <rect x="56" y="386" width="846" height="176" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+  <text x="74" y="412" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">参数量实算对比（单个方阵线性层 d × d，压缩比 = 2r / d）</text>
+  <rect x="74" y="426" width="396" height="120" rx="10" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.3" />
+  <text x="92" y="450" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A" text-anchor="start">本仓库微型 BERT（d = 48, r = 4）</text>
+  <text x="92" y="476" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">全量更新 W₀ : 48 × 48 = 2,304 参数</text>
+  <text x="92" y="500" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#B45309" text-anchor="start">LoRA 更新 A+B: 2 × 48 × 4 = 384 参数</text>
+  <text x="92" y="528" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#059669" text-anchor="start">单层压缩至 16.67%（约 6× 压缩，整模型 3.45%）</text>
+  <rect x="488" y="426" width="396" height="120" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" />
+  <text x="506" y="450" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#92400E" text-anchor="start">典型 7B / 8B 大模型（d = 4096, r = 8）</text>
+  <text x="506" y="476" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">全量更新 W₀ : 4096² = 16,777,216 参数</text>
+  <text x="506" y="500" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#B45309" text-anchor="start">LoRA 更新 A+B: 2 × 4096 × 8 = 65,536 参数</text>
+  <text x="506" y="528" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#059669" text-anchor="start">单层压缩至 0.39%（256× 压缩！模型越大省得越多）</text>
+  <rect x="944" y="126" width="864" height="460" rx="16" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.6" filter="url(#shadow)" />
+  <rect x="945" y="127" width="862" height="46" rx="15" fill="url(#hdr-purple)" stroke="none" stroke-width="0" />
+  <rect x="945" y="158" width="862" height="15" rx="0" fill="url(#hdr-purple)" stroke="none" stroke-width="0" />
+  <line x1="944" y1="173" x2="1808" y2="173" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="964" y="156" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">原理 2：矩阵乘法结合律与计算复杂度（括号怎么加）</text>
+  <rect x="1574.0" y="138.0" width="216" height="24" rx="12.0" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="1682.0" y="153.96" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="600" fill="#5B21B6" text-anchor="middle">(x @ Aᵀ) @ Bᵀ  vs  x @ (BA)ᵀ</text>
+  <rect x="968" y="192" width="400" height="250" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" />
+  <text x="986" y="218" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#065F46" text-anchor="start">✓ 正确写法：先降维、再升维</text>
+  <rect x="986" y="230" width="364" height="30" rx="6" fill="#FFFFFF" stroke="#10B981" stroke-width="1.1" />
+  <text x="1168" y="250" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#065F46" text-anchor="middle">lora_out = (x @ A.T) @ B.T</text>
+  <rect x="994.0" y="278.0" width="96" height="24" rx="12.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="1042" y="293.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#5B21B6" text-anchor="middle">(N, d_in)</text>
+  <line x1="1090" y1="290" x2="1120" y2="290" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)" />
+  <rect x="1123.0" y="278.0" width="82" height="24" rx="12.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2" />
+  <text x="1164" y="293.96" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="600" fill="#92400E" text-anchor="middle">(N, r)</text>
+  <line x1="1205" y1="290" x2="1235" y2="290" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)" />
+  <rect x="1240.0" y="278.0" width="104" height="24" rx="12.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="1292" y="293.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#5B21B6" text-anchor="middle">(N, d_out)</text>
+  <text x="1164" y="318" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="700" fill="#B45309" text-anchor="middle">↑ 经极窄 r 维瓶颈</text>
+  <text x="986" y="348" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#065F46" text-anchor="start">乘加计算量（记总词元数 N = B · L）：</text>
+  <text x="986" y="370" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#047857" text-anchor="start">FLOPs = N · d_in · r + N · r · d_out</text>
+  <text x="986" y="396" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">代入 N=512, d=4096, r=8：</text>
+  <text x="986" y="420" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#059669" text-anchor="start">≈ 3.35 × 10⁷ 次乘加（极快，省中间显存）</text>
+  <rect x="1386" y="192" width="398" height="250" rx="12" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6" />
+  <text x="1404" y="218" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#BE123C" text-anchor="start">✗ 低效写法：先拼满维矩阵再乘</text>
+  <rect x="1404" y="230" width="362" height="30" rx="6" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.1" />
+  <text x="1585" y="250" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#BE123C" text-anchor="middle">lora_out = x @ (B @ A).T</text>
+  <rect x="1409.0" y="278.0" width="134" height="24" rx="12.0" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.2" />
+  <text x="1476" y="293.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#9F1239" text-anchor="middle">BA: (d_out, d_in)</text>
+  <line x1="1544" y1="290" x2="1574" y2="290" stroke="#E11D48" stroke-width="1.8" marker-end="url(#arrow-rose)" />
+  <rect x="1579.0" y="278.0" width="154" height="24" rx="12.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="1656" y="293.78" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#5B21B6" text-anchor="middle">x@(BA)ᵀ: (N, d_out)</text>
+  <text x="1585" y="318" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="700" fill="#BE123C" text-anchor="middle">↑ 先构造 d×d 大矩阵，彻底丢失低秩优势</text>
+  <text x="1404" y="348" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#9F1239" text-anchor="start">乘加计算量（记总词元数 N = B · L）：</text>
+  <text x="1404" y="370" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#BE123C" text-anchor="start">FLOPs = d_out · r · d_in + N · d_in · d_out</text>
+  <text x="1404" y="396" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">代入 N=512, d=4096, r=8：</text>
+  <text x="1404" y="420" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#E11D48" text-anchor="start">≈ 8.72 × 10⁹ 次乘加（慢约 260 倍！）</text>
+  <rect x="968" y="458" width="816" height="104" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
+  <text x="986" y="484" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start">PyTorch nn.Linear 转置存储约定（代码不写错形状的秘诀）</text>
+  <text x="986" y="510" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">• nn.Linear(d_in, d_out) 内部存 weight 形状为 (d_out, d_in)，行向量前向计算 y = x @ Wᵀ + b；</text>
+  <text x="986" y="534" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">• 所以 LoRALinear 令 lora_A: (r, d_in)、lora_B: (d_out, r)，既满足前向 (x @ Aᵀ) @ Bᵀ = x @ (BA)ᵀ，</text>
+  <text x="986" y="554" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#5B21B6" text-anchor="start">  又让合并时直接写 W₀ + (α/r) * (lora_B @ lora_A) 形状严丝合缝 (d_out, d_in)！</text>
+  <rect x="32" y="606" width="1776" height="490" rx="16" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.6" filter="url(#shadow)" />
+  <rect x="33" y="607" width="1774" height="46" rx="15" fill="url(#hdr-rose)" stroke="none" stroke-width="0" />
+  <rect x="33" y="638" width="1774" height="15" rx="0" fill="url(#hdr-rose)" stroke="none" stroke-width="0" />
+  <line x1="32" y1="653" x2="1808" y2="653" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="52" y="636" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">原理 3：反向传播链式法则与非对称初始化推导（破解为什么必须 A 随机、B = 0，而不能 A = B = 0）</text>
+  <rect x="1546.0" y="618.0" width="244" height="24" rx="12.0" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.2" />
+  <text x="1668.0" y="633.96" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="600" fill="#BE123C" text-anchor="middle">h = W₀x + b + s·B(Ax),  s = α/r</text>
+  <rect x="56" y="670" width="620" height="402" rx="12" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.5" />
+  <text x="76" y="698" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#BE123C" text-anchor="start">列向量形式偏导推导（记上游梯度 g = ∂L / ∂h ∈ R^(d_out)，缩放 s = α / r）</text>
+  <rect x="76" y="714" width="580" height="40" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+  <text x="92" y="739" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="12" font-weight="700" fill="#0F172A" text-anchor="start">前向：h = W₀ x + b + s · B (A x)     [令中间隐态 u = A x ∈ R^r]</text>
+  <rect x="76" y="768" width="580" height="66" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" />
+  <text x="92" y="792" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#92400E" text-anchor="start">① 对 B 求导：∂L / ∂B = s · g · (A x)ᵀ = s · g uᵀ</text>
+  <text x="92" y="818" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#78350F" text-anchor="start">形状：(d_out, 1) @ (1, r) = (d_out, r)  |  注意：式子里乘着 A，不含 B！</text>
+  <rect x="76" y="846" width="580" height="66" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" />
+  <text x="92" y="870" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#92400E" text-anchor="start">② 对 A 求导：∂L / ∂A = s · (Bᵀ g) · xᵀ</text>
+  <text x="92" y="896" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#78350F" text-anchor="start">形状：(r, 1) @ (1, d_in) = (r, d_in)    |  注意：式子里乘着 Bᵀ，不含 A！</text>
+  <rect x="76" y="924" width="580" height="66" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" />
+  <text x="92" y="948" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#1E3A8A" text-anchor="start">③ 对输入 x 求导：∂L / ∂x = W₀ᵀ g + s · Aᵀ Bᵀ g</text>
+  <text x="92" y="974" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#1E40AF" text-anchor="start">即使 W₀ 冻结且 Step 0 时 B=0，首项 W₀ᵀ g 依然非零，浅层照常收到梯度！</text>
+  <rect x="76" y="1002" width="580" height="54" rx="8" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.2" />
+  <text x="92" y="1024" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#BE123C" text-anchor="start">核心机制：B 的梯度依赖 A 是否非零，A 的梯度依赖 B 是否非零。</text>
+  <text x="92" y="1044" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#9F1239" text-anchor="start">两者是双线性耦合关系，所以“至少有一个必须非零初始化”，才能打破 0 锁死。</text>
+  <rect x="696" y="670" width="348" height="402" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" />
+  <rect x="697" y="671" width="346" height="40" rx="11" fill="#D1FAE5" stroke="none" stroke-width="0" />
+  <rect x="697" y="698" width="346" height="13" rx="0" fill="#D1FAE5" stroke="none" stroke-width="0" />
+  <text x="712" y="697" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#065F46" text-anchor="start">方案一：A 随机，B = 0（标准 LoRA ✓）</text>
+  <rect x="710" y="724" width="320" height="66" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" />
+  <text x="720" y="748" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0F172A" text-anchor="start">Step 0 前向：B·A = 0 → h = W₀x + b</text>
+  <text x="720" y="774" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">✓ 起点与原预训练模型严格一致，零噪声</text>
+  <rect x="710" y="804" width="320" height="80" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" />
+  <text x="720" y="826" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#065F46" text-anchor="start">Step 0 反向梯度：</text>
+  <text x="720" y="848" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.8" font-weight="600" fill="#0F172A" text-anchor="start">∂L/∂B = s·g(Ax)ᵀ ≠ 0  →  B 立刻更新！</text>
+  <text x="720" y="870" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.8" font-weight="600" fill="#0F172A" text-anchor="start">∂L/∂A = s·(0ᵀg)xᵀ = 0  →  A 暂不动</text>
+  <rect x="710" y="898" width="320" height="96" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" />
+  <text x="720" y="922" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">Step 1 起：B 已变为非零矩阵</text>
+  <text x="720" y="948" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">→ ∂L/∂A = s·(Bᵀg)xᵀ ≠ 0，A 被顺利唤醒</text>
+  <text x="720" y="974" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">→ 从 Step 1 起 A、B 双双正常协同学习！</text>
+  <rect x="710" y="1010" width="320" height="48" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.4" />
+  <text x="870" y="1039" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#059669" text-anchor="middle">结论：兼顾“零起点扰动”与“非零梯度启动”</text>
+  <rect x="1066" y="670" width="348" height="402" rx="12" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8" />
+  <rect x="1067" y="671" width="346" height="40" rx="11" fill="#FFE4E6" stroke="none" stroke-width="0" />
+  <rect x="1067" y="698" width="346" height="13" rx="0" fill="#FFE4E6" stroke="none" stroke-width="0" />
+  <text x="1082" y="697" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#9F1239" text-anchor="start">方案二：A = 0，B = 0（梯度死锁 ✗）</text>
+  <rect x="1080" y="724" width="320" height="66" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" />
+  <text x="1090" y="748" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0F172A" text-anchor="start">Step 0 前向：B·A = 0 → h = W₀x + b</text>
+  <text x="1090" y="774" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">起点看似正常，但暗藏对称死锁陷阱</text>
+  <rect x="1080" y="804" width="320" height="80" rx="8" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.2" />
+  <text x="1090" y="826" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#9F1239" text-anchor="start">Step 0 反向梯度：</text>
+  <text x="1090" y="848" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.8" font-weight="600" fill="#0F172A" text-anchor="start">因 Ax = 0  ⇒  ∂L/∂B = 0  (B 不动！)</text>
+  <text x="1090" y="870" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.8" font-weight="600" fill="#0F172A" text-anchor="start">因 Bᵀg = 0 ⇒  ∂L/∂A = 0  (A 不动！)</text>
+  <rect x="1080" y="898" width="320" height="96" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" />
+  <text x="1090" y="922" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">Step 1, 2, ..., T：A 和 B 仍是全 0</text>
+  <text x="1090" y="948" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">→ 梯度在所有训练步里恒等于 0</text>
+  <text x="1090" y="974" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">→ LoRA 旁路永久休眠，退化成冻结主干！</text>
+  <rect x="1080" y="1010" width="320" height="48" rx="8" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.4" />
+  <text x="1240" y="1039" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#E11D48" text-anchor="middle">结论：陷入鞍点死锁，旁路完全学不到任何东西</text>
+  <rect x="1436" y="670" width="348" height="402" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8" />
+  <rect x="1437" y="671" width="346" height="40" rx="11" fill="#FEF3C7" stroke="none" stroke-width="0" />
+  <rect x="1437" y="698" width="346" height="13" rx="0" fill="#FEF3C7" stroke="none" stroke-width="0" />
+  <text x="1452" y="697" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#92400E" text-anchor="start">方案三：A 随机，B 随机（起点污染 ⚠）</text>
+  <rect x="1450" y="724" width="320" height="66" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" />
+  <text x="1460" y="748" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0F172A" text-anchor="start">Step 0 前向：B·A ≠ 0 → 叠加随机矩阵</text>
+  <text x="1460" y="774" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">✗ 第 0 步就向 W₀ 注入随机噪声扰动</text>
+  <rect x="1450" y="804" width="320" height="80" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2" />
+  <text x="1460" y="826" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#92400E" text-anchor="start">Step 0 反向梯度：</text>
+  <text x="1460" y="848" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.8" font-weight="600" fill="#0F172A" text-anchor="start">∂L/∂B ≠ 0  (可更新，但起点已偏移)</text>
+  <text x="1460" y="870" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.8" font-weight="600" fill="#0F172A" text-anchor="start">∂L/∂A ≠ 0  (可更新，但起点已偏移)</text>
+  <rect x="1450" y="898" width="320" height="96" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" />
+  <text x="1460" y="922" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">训练影响：先花步数抹平初始随机噪声</text>
+  <text x="1460" y="948" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">→ 破坏预训练好的注意力分布，小样本易震荡</text>
+  <text x="1460" y="974" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">注：“A=0, B 随机”对称可行，原论文选 A 随机 B=0</text>
+  <rect x="1450" y="1010" width="320" height="48" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4" />
+  <text x="1610" y="1039" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#B45309" text-anchor="middle">结论：能收敛但丢掉了预训练起点的稳定性</text>
+  <rect x="32" y="1116" width="856" height="358" rx="16" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.6" filter="url(#shadow)" />
+  <rect x="33" y="1117" width="854" height="46" rx="15" fill="url(#hdr-blue)" stroke="none" stroke-width="0" />
+  <rect x="33" y="1148" width="854" height="15" rx="0" fill="url(#hdr-blue)" stroke="none" stroke-width="0" />
+  <line x1="32" y1="1163" x2="888" y2="1163" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="52" y="1146" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">原理 4：缩放因子 s = α / r 的尺度稳定性</text>
+  <rect x="714.0" y="1128.0" width="156" height="24" rx="12.0" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2" />
+  <text x="792.0" y="1143.96" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="600" fill="#1E3A8A" text-anchor="middle">scaling = alpha / r</text>
+  <rect x="56" y="1182" width="808" height="56" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3" />
+  <text x="460" y="1216" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="13.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">内积展开： (B · A)ᵢⱼ = Σ (k = 1 … r) Bᵢₖ · Aₖⱼ      →      实际叠加：ΔW = (α / r) · (B · A)</text>
+  <rect x="56" y="1254" width="394" height="198" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+  <text x="74" y="1280" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">如果不除以 r 会发生什么？</text>
+  <text x="74" y="1308" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="start">• BA 的每个元素是 r 个乘积项累加而成；</text>
+  <text x="74" y="1334" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="start">• 若把秩 r 从 4 调大到 32，累加项翻 8 倍，</text>
+  <text x="74" y="1358" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="start">  旁路输出与梯度幅值剧烈变大，容易训爆；</text>
+  <text x="74" y="1384" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="start">• 每次换一个 r 测试效果，都得重调学习率 lr。</text>
+  <text x="74" y="1418" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#2563EB" text-anchor="start">→ 除以 r 相当于对 r 路求和做归一化稳定尺度。</text>
+  <rect x="468" y="1254" width="396" height="198" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
+  <text x="486" y="1280" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">工程超参经验与延伸（rsLoRA）</text>
+  <text x="486" y="1308" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="start">• 常见经验：固定 α = r（s=1）或 α = 2r（s=2）；</text>
+  <text x="486" y="1334" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#B45309" text-anchor="start">• 本仓库采用 r = 4, α = 8.0 → s = 2.0；</text>
+  <text x="486" y="1360" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="start">• 固定 α 后调整 r，可基本复用同一学习率；</text>
+  <text x="486" y="1392" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">• 延伸（rsLoRA, 2023）：当 r 很大（如 r≥64）时，</text>
+  <text x="486" y="1414" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">  理论方差按 √r 增长，改为 α / √r 往往更稳。</text>
+  <rect x="908" y="1116" width="900" height="358" rx="16" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.6" filter="url(#shadow)" />
+  <rect x="909" y="1117" width="898" height="46" rx="15" fill="url(#hdr-green)" stroke="none" stroke-width="0" />
+  <rect x="909" y="1148" width="898" height="15" rx="0" fill="url(#hdr-green)" stroke="none" stroke-width="0" />
+  <line x1="908" y1="1163" x2="1808" y2="1163" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="928" y="1146" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">原理 5：推理零延迟合并的线性分配律证明与边界条件</text>
+  <rect x="1600.0" y="1128.0" width="190" height="24" rx="12.0" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" />
+  <text x="1695.0" y="1143.96" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="600" fill="#065F46" text-anchor="middle">W_merged = W₀ + (α/r)BA</text>
+  <rect x="932" y="1182" width="852" height="116" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6" />
+  <text x="952" y="1208" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#065F46" text-anchor="start">严格代数证明（基于矩阵乘法结合律与分配律）：</text>
+  <text x="952" y="1236" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="13" font-weight="600" fill="#0F172A" text-anchor="start">h  =  (W₀ x + b)  +  (α / r) · B (A x)</text>
+  <text x="952" y="1262" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="13.5" font-weight="700" fill="#059669" text-anchor="start">   =  ( W₀  +  (α / r) · B A ) x  +  b   =   W_merged · x + b</text>
+  <text x="952" y="1286" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="600" fill="#047857" text-anchor="start">行向量 PyTorch 等价形式：x @ W₀ᵀ + (x @ Aᵀ) @ Bᵀ · (α/r) + b  ≡  x @ (W₀ + (α/r) BA)ᵀ + b</text>
+  <rect x="932" y="1312" width="404" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+  <text x="950" y="1338" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start">实测数值精度验证（bert_lora_finetune.py）</text>
+  <text x="950" y="1366" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">• 合并前双路参数量：47,330（含 4 组 A、B）</text>
+  <text x="950" y="1390" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">• 合并后单层参数量：45,794（纯 nn.Linear）</text>
+  <text x="950" y="1416" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#059669" text-anchor="start">• logits 最大绝对误差：2.38e-07（浮点舍入级）</text>
+  <text x="950" y="1438" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">→ 部署后吞吐与延迟 100% 追平未微调原模型。</text>
+  <rect x="1354" y="1312" width="430" height="140" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
+  <text x="1372" y="1338" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start">两条必须注意的边界条件</text>
+  <text x="1372" y="1366" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">1. 必须处于 eval() 模式：合并依赖线性叠加，训练态</text>
+  <text x="1388" y="1388" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">下的 lora_dropout 会破坏等价性，推理关闭后才成立。</text>
+  <text x="1372" y="1414" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">2. 量化（QLoRA / INT4）模型不可直接高精度叠加，</text>
+  <text x="1388" y="1436" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">通常需先反量化至 FP16/BF16 后再执行合并。</text>
+</svg>
