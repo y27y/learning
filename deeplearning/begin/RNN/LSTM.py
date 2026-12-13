@@ -1,6 +1,6 @@
 import torch
 from d2l import torch as d2l
-import RNN
+import deeplearning.begiin.RNN.RNN as RNN
 
 batch_size, num_steps = 32, 35
 train_iter, vocab = RNN.load_data_time_machine(batch_size, num_steps, rule = 'char')

@@ -1,7 +1,7 @@
 from d2l import torch as d2l
 import torch
 import torch.nn as nn
-import used
+import deeplearning.begiin.MLP.used as used
 
 def init_weight(m): # ????
     if type(m) == nn.Linear:

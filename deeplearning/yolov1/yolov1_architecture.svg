@@ -1,0 +1,636 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" fill="#334155">
+  <defs>
+    <!-- 阴影与渐变 -->
+    <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="convGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EEF2FF"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+    <linearGradient id="headGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#EDE9FE"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <!-- 箭头定义 -->
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <style>
+      .sans { font-family: 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif; }
+      .mono { font-family: 'Consolas', 'JetBrains Mono', 'Courier New', monospace; }
+      .title { font-size: 26px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13.5px; fill: #475569; }
+      .sec-title { font-size: 15.5px; font-weight: 700; }
+      .card-title { font-size: 13px; font-weight: 700; }
+      .body { font-size: 12px; }
+      .small { font-size: 11px; }
+      .tiny { font-size: 10.5px; }
+      .code { font-size: 11.5px; font-weight: 600; }
+      .badge-text { font-size: 11px; font-weight: 700; }
+      .pill-text { font-size: 10px; font-weight: 700; fill: #FFFFFF; }
+      .muted { fill: #475569; }
+      .subtle { fill: #64748B; }
+    </style>
+  </defs>
+
+  <!-- 全局底板 -->
+  <rect x="0" y="0" width="1600" height="1080" fill="url(#bgGrad)"/>
+
+  <!-- ================= 顶栏标题 ================= -->
+  <rect x="0" y="0" width="1600" height="86" fill="#FFFFFF"/>
+  <line x1="0" y1="86" x2="1600" y2="86" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="32" y="18" width="6" height="50" rx="3" fill="#2563EB"/>
+  <text x="50" y="42" class="sans title">YOLOv1 (You Only Look Once) 检测原理与代码张量流全景图</text>
+  <text x="50" y="66" class="sans subtitle">CVPR 2016 端到端单阶段目标检测 · 默认配置 S=7, B=2, C=20 (PASCAL VOC) · 代码模块与张量切片一一对应</text>
+
+  <!-- 右上角代码文件图例 -->
+  <g transform="translate(1156, 22)">
+    <rect x="0" y="0" width="96" height="28" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1"/>
+    <text x="48" y="18" text-anchor="middle" class="mono badge-text" fill="#4338CA">model.py</text>
+
+    <rect x="106" y="0" width="92" height="28" rx="6" fill="#F0FDF4" stroke="#16A34A" stroke-width="1"/>
+    <text x="152" y="18" text-anchor="middle" class="mono badge-text" fill="#15803D">loss.py</text>
+
+    <rect x="208" y="0" width="94" height="28" rx="6" fill="#FFF1F2" stroke="#E11D48" stroke-width="1"/>
+    <text x="255" y="18" text-anchor="middle" class="mono badge-text" fill="#BE123C">utils.py</text>
+
+    <rect x="312" y="0" width="96" height="28" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1"/>
+    <text x="360" y="18" text-anchor="middle" class="mono badge-text" fill="#B45309">demo.py</text>
+
+    <text x="204" y="47" text-anchor="middle" class="sans tiny">工作区目录: deeplearning/yolov1/</text>
+  </g>
+
+  <!-- ================= 区块 ①: 前向推理主干流水线 ================= -->
+  <rect x="28" y="102" width="1544" height="346" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <!-- 区块标题条 -->
+  <rect x="28" y="102" width="1544" height="36" rx="12" fill="#F8FAFC"/>
+  <rect x="28" y="126" width="1544" height="12" fill="#F8FAFC"/>
+  <line x1="28" y1="138" x2="1572" y2="138" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="50" cy="120" r="10" fill="#2563EB"/>
+  <text x="50" y="124" text-anchor="middle" class="sans badge-text" fill="#FFFFFF">1</text>
+  <text x="68" y="125" class="sans sec-title" fill="#1E293B">端到端前向推理与张量形状演变 (model.py · YOLOv1.forward)</text>
+  <text x="1552" y="124" text-anchor="end" class="mono small" fill="#4F46E5">输入 (N, 3, 448, 448)  ──▶  输出 (N, 7, 7, 30)</text>
+
+  <!-- 1A. 输入图像与 7x7 网格划分 -->
+  <g transform="translate(52, 154)">
+    <text x="105" y="12" text-anchor="middle" class="sans card-title" fill="#1D4ED8">输入图像 + 7×7 网格划分</text>
+    <!-- 210x210 图像框 (7 格 x 30px) -->
+    <rect x="0" y="22" width="210" height="210" rx="4" fill="#F0F9FF" stroke="#3B82F6" stroke-width="1.6"/>
+    <!-- 抽象背景装饰 (草地/天空淡色块) -->
+    <rect x="1" y="23" width="208" height="90" fill="#E0F2FE" opacity="0.55"/>
+    <rect x="1" y="113" width="208" height="118" fill="#DCFCE7" opacity="0.45"/>
+
+    <!-- 高亮负责网格 (i=3, j=2): x=2*30=60, y=22+3*30=112 -->
+    <rect x="60" y="112" width="30" height="30" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+    <!-- 第二个物体所在网格 (i=2, j=5): x=5*30=150, y=22+2*30=82 -->
+    <rect x="150" y="82" width="30" height="30" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+
+    <!-- 7x7 网格线 -->
+    <g stroke="#94A3B8" stroke-width="0.8" stroke-dasharray="2,2">
+      <line x1="30" y1="22" x2="30" y2="232"/>
+      <line x1="60" y1="22" x2="60" y2="232"/>
+      <line x1="90" y1="22" x2="90" y2="232"/>
+      <line x1="120" y1="22" x2="120" y2="232"/>
+      <line x1="150" y1="22" x2="150" y2="232"/>
+      <line x1="180" y1="22" x2="180" y2="232"/>
+      <line x1="0" y1="52" x2="210" y2="52"/>
+      <line x1="0" y1="82" x2="210" y2="82"/>
+      <line x1="0" y1="112" x2="210" y2="112"/>
+      <line x1="0" y1="142" x2="210" y2="142"/>
+      <line x1="0" y1="172" x2="210" y2="172"/>
+      <line x1="0" y1="202" x2="210" y2="202"/>
+    </g>
+
+    <!-- 真实目标 1: dog (cx=0.36, cy=0.52, w=0.30, h=0.42) -> cx=75.6, cy=131.2, w=63, h=88.2 -->
+    <rect x="44" y="87" width="63" height="88" rx="3" fill="none" stroke="#DC2626" stroke-width="2.2"/>
+    <rect x="44" y="71" width="44" height="16" rx="2" fill="#DC2626"/>
+    <text x="66" y="83" text-anchor="middle" class="mono badge-text" fill="#FFFFFF">dog</text>
+    <!-- 中心红点落入 (3,2) -->
+    <circle cx="75.6" cy="131.2" r="4" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.2"/>
+
+    <!-- 真实目标 2: car (cx=0.78, cy=0.32, w=0.25, h=0.20) -> cx=163.8, cy=89.2, w=52.5, h=42 -->
+    <rect x="137" y="68" width="53" height="42" rx="3" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="4,2"/>
+    <rect x="137" y="52" width="38" height="16" rx="2" fill="#2563EB"/>
+    <text x="156" y="64" text-anchor="middle" class="mono badge-text" fill="#FFFFFF">car</text>
+    <circle cx="163.8" cy="89.2" r="3.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1"/>
+
+    <!-- 下方文字说明 -->
+    <text x="105" y="250" text-anchor="middle" class="mono code" fill="#1E293B">(N, 3, 448, 448)</text>
+    <text x="105" y="266" text-anchor="middle" class="sans small" fill="#B45309">dog 中心落入网格 (i=3, j=2)</text>
+    <text x="105" y="281" text-anchor="middle" class="sans tiny">每格对应原图 64×64 像素区域</text>
+  </g>
+
+  <!-- 箭头: 输入 -> 主干 -->
+  <line x1="268" y1="281" x2="296" y2="281" stroke="#3B82F6" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- 1B. 24 层卷积主干 (self.backbone) -->
+  <g transform="translate(302, 150)">
+    <rect x="0" y="0" width="756" height="284" rx="10" fill="#F8FAFF" stroke="#818CF8" stroke-width="1.3" stroke-dasharray="5,3"/>
+    <text x="14" y="21" class="sans card-title" fill="#4338CA">Darknet 风格主干网络 self.backbone（24 层卷积 + 4 层 MaxPool，激活函数 LeakyReLU(0.1)）</text>
+
+    <!-- Stage 1 -->
+    <g transform="translate(14, 34)">
+      <rect x="0" y="0" width="132" height="206" rx="8" fill="url(#convGrad)" stroke="#6366F1" stroke-width="1.2"/>
+      <text x="66" y="20" text-anchor="middle" class="mono badge-text" fill="#3730A3">Stage 1</text>
+      <!-- 特征图尺寸示意块 (高大薄) -->
+      <rect x="48" y="30" width="36" height="66" rx="3" fill="#6366F1" opacity="0.22" stroke="#4F46E5"/>
+      <text x="66" y="67" text-anchor="middle" class="mono small" fill="#312E81">64 ch</text>
+      <text x="66" y="114" text-anchor="middle" class="mono small" fill="#1E293B">Conv 7×7, 64</text>
+      <text x="66" y="129" text-anchor="middle" class="mono tiny">stride=2, pad=3</text>
+      <rect x="16" y="139" width="100" height="22" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+      <text x="66" y="154" text-anchor="middle" class="mono small" fill="#1D4ED8">MaxPool 2×2</text>
+      <text x="66" y="178" text-anchor="middle" class="sans tiny">输出张量形状</text>
+      <text x="66" y="195" text-anchor="middle" class="mono code" fill="#4338CA">64×112×112</text>
+    </g>
+    <line x1="148" y1="137" x2="162" y2="137" stroke="#6366F1" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+
+    <!-- Stage 2 -->
+    <g transform="translate(166, 34)">
+      <rect x="0" y="0" width="132" height="206" rx="8" fill="url(#convGrad)" stroke="#6366F1" stroke-width="1.2"/>
+      <text x="66" y="20" text-anchor="middle" class="mono badge-text" fill="#3730A3">Stage 2</text>
+      <rect x="43" y="36" width="46" height="54" rx="3" fill="#6366F1" opacity="0.28" stroke="#4F46E5"/>
+      <text x="66" y="67" text-anchor="middle" class="mono small" fill="#312E81">192 ch</text>
+      <text x="66" y="114" text-anchor="middle" class="mono small" fill="#1E293B">Conv 3×3, 192</text>
+      <text x="66" y="129" text-anchor="middle" class="mono tiny">stride=1, pad=1</text>
+      <rect x="16" y="139" width="100" height="22" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+      <text x="66" y="154" text-anchor="middle" class="mono small" fill="#1D4ED8">MaxPool 2×2</text>
+      <text x="66" y="178" text-anchor="middle" class="sans tiny">输出张量形状</text>
+      <text x="66" y="195" text-anchor="middle" class="mono code" fill="#4338CA">192×56×56</text>
+    </g>
+    <line x1="300" y1="137" x2="314" y2="137" stroke="#6366F1" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+
+    <!-- Stage 3 -->
+    <g transform="translate(318, 34)">
+      <rect x="0" y="0" width="132" height="206" rx="8" fill="url(#convGrad)" stroke="#6366F1" stroke-width="1.2"/>
+      <text x="66" y="20" text-anchor="middle" class="mono badge-text" fill="#3730A3">Stage 3</text>
+      <rect x="37" y="42" width="58" height="44" rx="3" fill="#6366F1" opacity="0.34" stroke="#4F46E5"/>
+      <text x="66" y="68" text-anchor="middle" class="mono small" fill="#312E81">512 ch</text>
+      <text x="66" y="114" text-anchor="middle" class="mono small" fill="#1E293B">4× Conv Block</text>
+      <text x="66" y="129" text-anchor="middle" class="mono tiny">1×1 降维 / 3×3 交替</text>
+      <rect x="16" y="139" width="100" height="22" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+      <text x="66" y="154" text-anchor="middle" class="mono small" fill="#1D4ED8">MaxPool 2×2</text>
+      <text x="66" y="178" text-anchor="middle" class="sans tiny">输出张量形状</text>
+      <text x="66" y="195" text-anchor="middle" class="mono code" fill="#4338CA">512×28×28</text>
+    </g>
+    <line x1="452" y1="137" x2="466" y2="137" stroke="#6366F1" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+
+    <!-- Stage 4 -->
+    <g transform="translate(470, 34)">
+      <rect x="0" y="0" width="132" height="206" rx="8" fill="url(#convGrad)" stroke="#6366F1" stroke-width="1.2"/>
+      <text x="66" y="20" text-anchor="middle" class="mono badge-text" fill="#3730A3">Stage 4</text>
+      <rect x="30" y="48" width="72" height="34" rx="3" fill="#6366F1" opacity="0.42" stroke="#4F46E5"/>
+      <text x="66" y="69" text-anchor="middle" class="mono small" fill="#FFFFFF" font-weight="700">1024 ch</text>
+      <text x="66" y="114" text-anchor="middle" class="mono small" fill="#1E293B">10× Conv Block</text>
+      <text x="66" y="129" text-anchor="middle" class="mono tiny">[1×1,3×3]×4 + 2层</text>
+      <rect x="16" y="139" width="100" height="22" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+      <text x="66" y="154" text-anchor="middle" class="mono small" fill="#1D4ED8">MaxPool 2×2</text>
+      <text x="66" y="178" text-anchor="middle" class="sans tiny">输出张量形状</text>
+      <text x="66" y="195" text-anchor="middle" class="mono code" fill="#4338CA">1024×14×14</text>
+    </g>
+    <line x1="604" y1="137" x2="618" y2="137" stroke="#6366F1" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+
+    <!-- Stage 5 & 6 -->
+    <g transform="translate(622, 34)">
+      <rect x="0" y="0" width="120" height="206" rx="8" fill="url(#convGrad)" stroke="#4F46E5" stroke-width="1.5"/>
+      <text x="60" y="20" text-anchor="middle" class="mono badge-text" fill="#3730A3">Stage 5-6</text>
+      <rect x="20" y="53" width="80" height="26" rx="3" fill="#4F46E5" opacity="0.72"/>
+      <text x="60" y="70" text-anchor="middle" class="mono small" fill="#FFFFFF" font-weight="700">1024 ch</text>
+      <text x="60" y="114" text-anchor="middle" class="mono small" fill="#1E293B">8× Conv Block</text>
+      <text x="60" y="129" text-anchor="middle" class="mono tiny">含 3×3 (s=2) 降采样</text>
+      <rect x="12" y="139" width="96" height="22" rx="4" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1"/>
+      <text x="60" y="154" text-anchor="middle" class="mono small" fill="#6D28D9">无池化(步长降)</text>
+      <text x="60" y="178" text-anchor="middle" class="sans tiny">主干最终输出</text>
+      <text x="60" y="195" text-anchor="middle" class="mono code" fill="#4338CA">1024×7×7</text>
+    </g>
+
+    <!-- 底部空间分辨率演变条 -->
+    <rect x="14" y="250" width="728" height="24" rx="5" fill="#EEF2FF"/>
+    <text x="378" y="266" text-anchor="middle" class="mono small" fill="#3730A3">空间分辨率演变: 448×448 ─(s=2)→ 224 ─(Pool)→ 112 ─(Pool)→ 56 ─(Pool)→ 28 ─(Pool)→ 14 ─(s=2)→ 7×7 (总下采样 64×)</text>
+  </g>
+
+  <!-- 箭头: 主干 -> 全连接头 -->
+  <line x1="1062" y1="281" x2="1086" y2="281" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+
+  <!-- 1C. 全连接检测头 (self.head) -->
+  <g transform="translate(1092, 150)">
+    <rect x="0" y="0" width="210" height="284" rx="10" fill="url(#headGrad)" stroke="#7C3AED" stroke-width="1.4"/>
+    <text x="105" y="22" text-anchor="middle" class="sans card-title" fill="#5B21B6">全连接检测头 self.head</text>
+
+    <!-- Flatten -->
+    <rect x="14" y="36" width="182" height="48" rx="6" fill="#FFFFFF" stroke="#A78BFA" stroke-width="1.1"/>
+    <text x="105" y="55" text-anchor="middle" class="mono badge-text" fill="#5B21B6">nn.Flatten()</text>
+    <text x="105" y="73" text-anchor="middle" class="mono small" fill="#475569">1024×7×7 → 50,176</text>
+
+    <line x1="105" y1="84" x2="105" y2="98" stroke="#7C3AED" stroke-width="1.5" marker-end="url(#arrowPurple)"/>
+
+    <!-- FC 1 -->
+    <rect x="14" y="102" width="182" height="72" rx="6" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.2"/>
+    <text x="105" y="121" text-anchor="middle" class="mono badge-text" fill="#5B21B6">Linear(50176 → 4096)</text>
+    <text x="105" y="138" text-anchor="middle" class="mono small" fill="#475569">Dropout(0.5) + LeakyReLU</text>
+    <rect x="24" y="146" width="162" height="20" rx="4" fill="#FEF2F2"/>
+    <text x="105" y="160" text-anchor="middle" class="sans tiny" fill="#B91C1C">注: 论文此层独占 ~205M 参数!</text>
+
+    <line x1="105" y1="174" x2="105" y2="188" stroke="#7C3AED" stroke-width="1.5" marker-end="url(#arrowPurple)"/>
+
+    <!-- FC 2 + Reshape -->
+    <rect x="14" y="192" width="182" height="78" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.3"/>
+    <text x="105" y="211" text-anchor="middle" class="mono badge-text" fill="#5B21B6">Linear(4096 → 1470)</text>
+    <text x="105" y="229" text-anchor="middle" class="sans tiny" fill="#475569">无 Sigmoid/Softmax (线性输出)</text>
+    <text x="105" y="247" text-anchor="middle" class="mono code" fill="#6D28D9">reshape(N, 7, 7, 30)</text>
+    <text x="105" y="263" text-anchor="middle" class="sans tiny" fill="#64748B">融合全局特征进行坐标与分类回归</text>
+  </g>
+
+  <!-- 箭头: 全连接头 -> 3D 输出张量 -->
+  <line x1="1306" y1="281" x2="1330" y2="281" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+
+  <!-- 1D. 3D 输出张量 7x7x30 示意图 -->
+  <g transform="translate(1338, 152)">
+    <text x="106" y="16" text-anchor="middle" class="sans card-title" fill="#B45309">输出张量 7 × 7 × 30</text>
+
+    <!-- 3D 立方体投影: 正面 140x140 (每格 20px), 起始 (18, 86), 深度向量 (+46, -46) -->
+    <!-- 顶面 -->
+    <polygon points="18,86 64,40 204,40 158,86" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.2"/>
+    <!-- 右侧面 -->
+    <polygon points="158,86 204,40 204,180 158,226" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1.2"/>
+    <!-- 深度刻度线 -->
+    <line x1="158" y1="86" x2="204" y2="40" stroke="#7C3AED" stroke-width="1"/>
+    <line x1="33" y1="71" x2="173" y2="71" stroke="#C4B5FD" stroke-width="0.8" stroke-dasharray="2,2"/>
+    <line x1="48" y1="56" x2="188" y2="56" stroke="#C4B5FD" stroke-width="0.8" stroke-dasharray="2,2"/>
+
+    <!-- 正面 7x7 网格 (18,86) 到 (158,226) -->
+    <rect x="18" y="86" width="140" height="140" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+    <g stroke="#A78BFA" stroke-width="0.8">
+      <line x1="38" y1="86" x2="38" y2="226"/><line x1="58" y1="86" x2="58" y2="226"/>
+      <line x1="78" y1="86" x2="78" y2="226"/><line x1="98" y1="86" x2="98" y2="226"/>
+      <line x1="118" y1="86" x2="118" y2="226"/><line x1="138" y1="86" x2="138" y2="226"/>
+      <line x1="18" y1="106" x2="158" y2="106"/><line x1="18" y1="126" x2="158" y2="126"/>
+      <line x1="18" y1="146" x2="158" y2="146"/><line x1="18" y1="166" x2="158" y2="166"/>
+      <line x1="18" y1="186" x2="158" y2="186"/><line x1="18" y1="206" x2="158" y2="206"/>
+    </g>
+
+    <!-- 高亮单元格 (i=3, j=2): x=18+2*20=58, y=86+3*20=146, 宽20高20，并画出穿透深度 30 的金色棱柱 -->
+    <polygon points="58,146 104,100 124,100 78,146" fill="#FCD34D" opacity="0.85" stroke="#B45309" stroke-width="1.1"/>
+    <polygon points="78,146 124,100 124,120 78,166" fill="#F59E0B" opacity="0.85" stroke="#B45309" stroke-width="1.1"/>
+    <rect x="58" y="146" width="20" height="20" fill="#F59E0B" stroke="#92400E" stroke-width="1.6"/>
+
+    <!-- 维度标注 -->
+    <text x="88" y="243" text-anchor="middle" class="mono small" fill="#5B21B6">S = 7 (列 j)</text>
+    <text x="10" y="156" text-anchor="middle" class="mono small" fill="#5B21B6" transform="rotate(-90 10 156)">S = 7 (行 i)</text>
+    <text x="142" y="34" text-anchor="middle" class="mono small" fill="#B45309" font-weight="700">深度 = B×5+C = 30</text>
+
+    <text x="106" y="263" text-anchor="middle" class="sans small" fill="#1E293B">全图共产生 <tspan font-weight="700" fill="#B45309">7×7×2 = 98</tspan> 个候选框</text>
+    <text x="106" y="279" text-anchor="middle" class="sans tiny">下方解剖金色柱体 (i=3, j=2) 的 30 维向量</text>
+  </g>
+
+  <!-- 向下引导虚线: 从 3D 张量金色柱体连到区块 ② -->
+  <path d="M 1406 436 L 1406 456 L 520 456 L 520 470" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrowAmber)"/>
+
+  <!-- ================= 区块 ②: 30 维输出向量解剖与坐标几何定义 ================= -->
+  <rect x="28" y="472" width="1544" height="222" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="28" y="472" width="1544" height="34" rx="12" fill="#FFFBEB"/>
+  <rect x="28" y="494" width="1544" height="12" fill="#FFFBEB"/>
+  <line x1="28" y1="506" x2="1572" y2="506" stroke="#FDE68A" stroke-width="1"/>
+  <circle cx="50" cy="489" r="10" fill="#D97706"/>
+  <text x="50" y="493" text-anchor="middle" class="sans badge-text" fill="#FFFFFF">2</text>
+  <text x="68" y="494" class="sans sec-title" fill="#92400E">单网格 30 维向量内部结构解剖 &amp; 边界框坐标几何含义 (对应 pred[n, i, j, :])</text>
+  <text x="1552" y="493" text-anchor="end" class="mono small" fill="#B45309">Box1 [0:5]  |  Box2 [5:10]  |  20 Classes [10:30]</text>
+
+  <!-- 2A. 左侧: 30 维通道分段展开 -->
+  <g transform="translate(52, 520)">
+    <!-- 括号说明 -->
+    <text x="135" y="12" text-anchor="middle" class="mono badge-text" fill="#1D4ED8">Box 1 · pred[..., 0:5]</text>
+    <text x="421" y="12" text-anchor="middle" class="mono badge-text" fill="#0F766E">Box 2 · pred[..., 5:10]</text>
+    <text x="742" y="12" text-anchor="middle" class="mono badge-text" fill="#6D28D9">20 类条件概率 · pred[..., 10:30]  (两框共享)</text>
+
+    <!-- Box 1: 5 个格子 (每格宽 54, 总宽 270) -->
+    <g transform="translate(0, 20)">
+      <rect x="0" y="0" width="54" height="42" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3"/>
+      <text x="27" y="20" text-anchor="middle" class="mono badge-text" fill="#1E3A8A">x₁</text>
+      <text x="27" y="35" text-anchor="middle" class="mono tiny" fill="#1D4ED8">[0]</text>
+
+      <rect x="54" y="0" width="54" height="42" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3"/>
+      <text x="81" y="20" text-anchor="middle" class="mono badge-text" fill="#1E3A8A">y₁</text>
+      <text x="81" y="35" text-anchor="middle" class="mono tiny" fill="#1D4ED8">[1]</text>
+
+      <rect x="108" y="0" width="54" height="42" rx="4" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.3"/>
+      <text x="135" y="20" text-anchor="middle" class="mono badge-text" fill="#1E3A8A">w₁</text>
+      <text x="135" y="35" text-anchor="middle" class="mono tiny" fill="#1D4ED8">[2]</text>
+
+      <rect x="162" y="0" width="54" height="42" rx="4" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.3"/>
+      <text x="189" y="20" text-anchor="middle" class="mono badge-text" fill="#1E3A8A">h₁</text>
+      <text x="189" y="35" text-anchor="middle" class="mono tiny" fill="#1D4ED8">[3]</text>
+
+      <rect x="216" y="0" width="54" height="42" rx="4" fill="#93C5FD" stroke="#1D4ED8" stroke-width="1.5"/>
+      <text x="243" y="20" text-anchor="middle" class="mono badge-text" fill="#1E3A8A">C₁</text>
+      <text x="243" y="35" text-anchor="middle" class="mono tiny" fill="#1E3A8A">[4]</text>
+    </g>
+
+    <!-- Box 2: 5 个格子 (x=286..556) -->
+    <g transform="translate(286, 20)">
+      <rect x="0" y="0" width="54" height="42" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.3"/>
+      <text x="27" y="20" text-anchor="middle" class="mono badge-text" fill="#134E4A">x₂</text>
+      <text x="27" y="35" text-anchor="middle" class="mono tiny" fill="#0F766E">[5]</text>
+
+      <rect x="54" y="0" width="54" height="42" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.3"/>
+      <text x="81" y="20" text-anchor="middle" class="mono badge-text" fill="#134E4A">y₂</text>
+      <text x="81" y="35" text-anchor="middle" class="mono tiny" fill="#0F766E">[6]</text>
+
+      <rect x="108" y="0" width="54" height="42" rx="4" fill="#99F6E4" stroke="#0D9488" stroke-width="1.3"/>
+      <text x="135" y="20" text-anchor="middle" class="mono badge-text" fill="#134E4A">w₂</text>
+      <text x="135" y="35" text-anchor="middle" class="mono tiny" fill="#0F766E">[7]</text>
+
+      <rect x="162" y="0" width="54" height="42" rx="4" fill="#99F6E4" stroke="#0D9488" stroke-width="1.3"/>
+      <text x="189" y="20" text-anchor="middle" class="mono badge-text" fill="#134E4A">h₂</text>
+      <text x="189" y="35" text-anchor="middle" class="mono tiny" fill="#0F766E">[8]</text>
+
+      <rect x="216" y="0" width="54" height="42" rx="4" fill="#5EEAD4" stroke="#0F766E" stroke-width="1.5"/>
+      <text x="243" y="20" text-anchor="middle" class="mono badge-text" fill="#134E4A">C₂</text>
+      <text x="243" y="35" text-anchor="middle" class="mono tiny" fill="#134E4A">[9]</text>
+    </g>
+
+    <!-- 20 类概率 (x=572..912, 宽 340) -->
+    <g transform="translate(572, 20)">
+      <rect x="0" y="0" width="56" height="42" rx="4" fill="#F3E8FF" stroke="#7C3AED" stroke-width="1.2"/>
+      <text x="28" y="20" text-anchor="middle" class="mono badge-text" fill="#4C1D95">p₀</text>
+      <text x="28" y="35" text-anchor="middle" class="mono tiny" fill="#6D28D9">aero</text>
+
+      <rect x="56" y="0" width="56" height="42" rx="4" fill="#F3E8FF" stroke="#7C3AED" stroke-width="1.2"/>
+      <text x="84" y="20" text-anchor="middle" class="mono badge-text" fill="#4C1D95">p₁</text>
+      <text x="84" y="35" text-anchor="middle" class="mono tiny" fill="#6D28D9">bike</text>
+
+      <rect x="112" y="0" width="52" height="42" rx="4" fill="#FAF5FF" stroke="#C4B5FD" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <text x="138" y="26" text-anchor="middle" class="mono badge-text" fill="#7C3AED">...</text>
+
+      <rect x="164" y="0" width="68" height="42" rx="4" fill="#DDD6FE" stroke="#6D28D9" stroke-width="1.8"/>
+      <text x="198" y="20" text-anchor="middle" class="mono badge-text" fill="#3B0764">p₁₁=0.95</text>
+      <text x="198" y="35" text-anchor="middle" class="mono tiny" fill="#5B21B6" font-weight="700">dog</text>
+
+      <rect x="232" y="0" width="52" height="42" rx="4" fill="#FAF5FF" stroke="#C4B5FD" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <text x="258" y="26" text-anchor="middle" class="mono badge-text" fill="#7C3AED">...</text>
+
+      <rect x="284" y="0" width="56" height="42" rx="4" fill="#F3E8FF" stroke="#7C3AED" stroke-width="1.2"/>
+      <text x="312" y="20" text-anchor="middle" class="mono badge-text" fill="#4C1D95">p₁₉</text>
+      <text x="312" y="35" text-anchor="middle" class="mono tiny" fill="#6D28D9">tv</text>
+    </g>
+
+    <!-- 三张下方解释卡片 -->
+    <g transform="translate(0, 76)">
+      <!-- 卡片 A -->
+      <rect x="0" y="0" width="292" height="82" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="12" y="20" class="sans card-title" fill="#1D4ED8">坐标定义 (两种归一化基准!)</text>
+      <text x="12" y="40" class="sans body"><tspan class="mono" font-weight="700">x, y ∈ [0, 1]</tspan>：相对<tspan font-weight="700">当前网格左上角</tspan>的偏移</text>
+      <text x="12" y="58" class="sans body"><tspan class="mono" font-weight="700">w, h ∈ [0, 1]</tspan>：相对<tspan font-weight="700">整张图像宽高</tspan>的比例</text>
+      <text x="12" y="74" class="sans tiny" fill="#DC2626">⚠ 算 IoU 时需统一尺度 (见 loss.py)</text>
+
+      <!-- 卡片 B -->
+      <rect x="308" y="0" width="296" height="82" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="320" y="20" class="sans card-title" fill="#0F766E">置信度 Confidence 物理含义</text>
+      <text x="320" y="42" class="mono code" fill="#0F172A">C = P(Object) × IoU(pred, truth)</text>
+      <text x="320" y="60" class="sans small">• 无物体中心落入：P(Obj)=0 → 目标 C = 0</text>
+      <text x="320" y="75" class="sans small">• 有物体中心落入：P(Obj)=1 → 目标 C = IoU</text>
+
+      <!-- 卡片 C -->
+      <rect x="620" y="0" width="292" height="82" rx="8" fill="#FAF5FF" stroke="#DDD6FE"/>
+      <text x="632" y="20" class="sans card-title" fill="#6D28D9">YOLOv1 经典结构性局限</text>
+      <text x="632" y="40" class="sans body">一个网格只预测 <tspan font-weight="700">1 组</tspan> 20 类条件概率</text>
+      <text x="632" y="58" class="sans small">→ 若两个不同类别的小物体中心落进同一</text>
+      <text x="632" y="74" class="sans small">网格，模型无法同时正确检测 (密集小目标弱)</text>
+    </g>
+  </g>
+
+  <!-- 2B. 右侧: 局部网格坐标还原到整图示意图 -->
+  <g transform="translate(992, 518)">
+    <rect x="0" y="0" width="554" height="162" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="16" y="22" class="sans card-title" fill="#1E293B">局部偏移 → 整图坐标还原图解 (utils.py · cell_boxes_to_image_boxes)</text>
+
+    <!-- 左侧放大网格图 (124x124) -->
+    <g transform="translate(18, 32)">
+      <rect x="0" y="0" width="120" height="120" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+      <!-- 3x3 局部放大网格 (每格 40px), 中间格代表 (i=3, j=2) -->
+      <line x1="40" y1="0" x2="40" y2="120" stroke="#CBD5E1" stroke-dasharray="2,2"/>
+      <line x1="80" y1="0" x2="80" y2="120" stroke="#CBD5E1" stroke-dasharray="2,2"/>
+      <line x1="0" y1="40" x2="120" y2="40" stroke="#CBD5E1" stroke-dasharray="2,2"/>
+      <line x1="0" y1="80" x2="120" y2="80" stroke="#CBD5E1" stroke-dasharray="2,2"/>
+
+      <!-- 高亮网格 (i=3, j=2) -->
+      <rect x="40" y="40" width="40" height="40" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+      <!-- 网格左上角点 (j, i) -->
+      <circle cx="40" cy="40" r="3" fill="#D97706"/>
+      <rect x="4" y="23" width="32" height="14" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+      <text x="6" y="34" class="mono tiny" fill="#B45309" font-weight="700">(j,i)</text>
+
+      <!-- 预测框中心点 (x_cell=0.52 -> +21px, y_cell=0.64 -> +26px) => (61, 66) -->
+      <rect x="22" y="18" width="78" height="96" rx="2" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+      <!-- x_cell 与 y_cell 偏移指示线 -->
+      <line x1="40" y1="66" x2="61" y2="66" stroke="#16A34A" stroke-width="1.8"/>
+      <line x1="61" y1="40" x2="61" y2="66" stroke="#16A34A" stroke-width="1.8"/>
+      <circle cx="61" cy="66" r="3.5" fill="#DC2626"/>
+      <text x="45" y="78" class="mono tiny" fill="#15803D" font-weight="700">x</text>
+      <text x="65" y="56" class="mono tiny" fill="#15803D" font-weight="700">y</text>
+      <text x="103" y="68" class="mono tiny" fill="#DC2626" font-weight="700">h</text>
+      <text x="58" y="14" class="mono tiny" fill="#DC2626" font-weight="700">w</text>
+    </g>
+
+    <!-- 右侧还原公式卡片 -->
+    <g transform="translate(158, 36)">
+      <rect x="0" y="0" width="380" height="56" rx="6" fill="#FFFFFF" stroke="#BFDBFE"/>
+      <text x="12" y="21" class="mono code" fill="#1D4ED8">cx_img = (j + x_cell) / S</text>
+      <text x="12" y="43" class="mono code" fill="#1D4ED8">cy_img = (i + y_cell) / S</text>
+      <text x="222" y="21" class="mono small" fill="#475569">例: (2 + 0.52) / 7 = 0.36</text>
+      <text x="222" y="43" class="mono small" fill="#475569">例: (3 + 0.64) / 7 = 0.52</text>
+
+      <rect x="0" y="64" width="380" height="50" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+      <text x="12" y="84" class="mono code" fill="#B45309">w_img = w_pred,   h_img = h_pred</text>
+      <text x="12" y="103" class="sans small" fill="#78350F">像素角点: x₁=(cx−w/2)·W, x₂=(cx+w/2)·W (y 同理)</text>
+    </g>
+  </g>
+
+  <!-- ================= 区块 ③ (左下): 训练阶段五项组合损失 ================= -->
+  <rect x="28" y="712" width="802" height="340" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="28" y="712" width="802" height="34" rx="12" fill="#F0FDF4"/>
+  <rect x="28" y="734" width="802" height="12" fill="#F0FDF4"/>
+  <line x1="28" y1="746" x2="830" y2="746" stroke="#BBF7D0" stroke-width="1"/>
+  <circle cx="50" cy="729" r="10" fill="#16A34A"/>
+  <text x="50" y="733" text-anchor="middle" class="sans badge-text" fill="#FFFFFF">3</text>
+  <text x="68" y="734" class="sans sec-title" fill="#166534">训练分支：动态责任分配与五项组合 MSE 损失 (loss.py · YoloV1Loss)</text>
+
+  <!-- 顶部责任分配流程条 -->
+  <g transform="translate(48, 760)">
+    <rect x="0" y="0" width="166" height="44" rx="6" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="83" y="18" text-anchor="middle" class="mono small" fill="#1E293B" font-weight="700">preds (N,7,7,30)</text>
+    <text x="83" y="35" text-anchor="middle" class="mono tiny">targets (N,7,7,25)</text>
+
+    <line x1="168" y1="22" x2="192" y2="22" stroke="#16A34A" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+
+    <rect x="196" y="0" width="236" height="44" rx="6" fill="#ECFDF5" stroke="#16A34A" stroke-width="1.2"/>
+    <text x="314" y="18" text-anchor="middle" class="sans small" fill="#166534" font-weight="700">含物体网格内比较两框与 GT 的 IoU</text>
+    <text x="314" y="35" text-anchor="middle" class="mono tiny" fill="#15803D">best_b = argmax(IoU₁, IoU₂) [no_grad]</text>
+
+    <line x1="434" y1="22" x2="458" y2="22" stroke="#16A34A" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+
+    <rect x="462" y="0" width="144" height="44" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.3"/>
+    <text x="534" y="18" text-anchor="middle" class="sans small" fill="#14532D" font-weight="700">Winner 框 (resp_mask)</text>
+    <text x="534" y="35" text-anchor="middle" class="mono tiny" fill="#166534">𝟙<tspan baseline-shift="sub" font-size="8">ij</tspan><tspan baseline-shift="super" font-size="8">obj</tspan> = 1 → 算①②③</text>
+
+    <rect x="614" y="0" width="148" height="44" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.2"/>
+    <text x="688" y="18" text-anchor="middle" class="sans small" fill="#9A3412" font-weight="700">其余所有框 (noobj)</text>
+    <text x="688" y="35" text-anchor="middle" class="mono tiny" fill="#C2410C">背景+落选框 → 算④</text>
+  </g>
+
+  <!-- 5 项损失明细 (两列卡片排布) -->
+  <g transform="translate(48, 818)">
+    <!-- 左列: ① xy, ② wh, ③ obj_conf -->
+    <!-- ① xy_loss -->
+    <rect x="0" y="0" width="376" height="66" rx="7" fill="#F8FAFC" stroke="#BBF7D0" stroke-width="1.2"/>
+    <rect x="10" y="10" width="76" height="20" rx="4" fill="#16A34A"/>
+    <text x="48" y="24" text-anchor="middle" class="mono badge-text" fill="#FFFFFF">λ_coord=5</text>
+    <text x="96" y="24" class="sans card-title" fill="#166534">① 中心坐标损失 (xy_loss)</text>
+    <text x="12" y="47" class="mono code" fill="#0F172A">Σ 𝟙<tspan baseline-shift="sub" font-size="8.5">ij</tspan><tspan baseline-shift="super" font-size="8.5">obj</tspan> · [ (x − x̂)² + (y − ŷ)² ]</text>
+    <text x="12" y="61" class="sans tiny" fill="#64748B">仅对有物体且 IoU 胜出的那个预测框计算梯度</text>
+
+    <!-- ② wh_loss -->
+    <rect x="0" y="76" width="376" height="74" rx="7" fill="#F8FAFC" stroke="#BBF7D0" stroke-width="1.2"/>
+    <rect x="10" y="86" width="76" height="20" rx="4" fill="#16A34A"/>
+    <text x="48" y="100" text-anchor="middle" class="mono badge-text" fill="#FFFFFF">λ_coord=5</text>
+    <text x="96" y="100" class="sans card-title" fill="#166534">② 宽高平方根损失 (wh_loss)</text>
+    <text x="12" y="122" class="mono code" fill="#0F172A">Σ 𝟙<tspan baseline-shift="sub" font-size="8.5">ij</tspan><tspan baseline-shift="super" font-size="8.5">obj</tspan> · [ (√w − √ŵ)² + (√h − √ĥ)² ]</text>
+    <text x="12" y="140" class="sans tiny" fill="#B45309">开根号放大对小框误差惩罚；代码用 sign(w)·√(|w|+ε) 防 NaN</text>
+
+    <!-- ③ obj_conf_loss -->
+    <rect x="0" y="160" width="376" height="60" rx="7" fill="#F8FAFC" stroke="#BBF7D0" stroke-width="1.2"/>
+    <rect x="10" y="170" width="66" height="20" rx="4" fill="#0D9488"/>
+    <text x="43" y="184" text-anchor="middle" class="mono badge-text" fill="#FFFFFF">权重 = 1</text>
+    <text x="86" y="184" class="sans card-title" fill="#0F766E">③ 含物体置信度 (obj_conf_loss)</text>
+    <text x="12" y="207" class="mono code" fill="#0F172A">Σ 𝟙<tspan baseline-shift="sub" font-size="8.5">ij</tspan><tspan baseline-shift="super" font-size="8.5">obj</tspan> · ( C − IoU_detach )²</text>
+
+    <!-- 右列: ④ noobj_conf, ⑤ cls, 汇总说明 -->
+    <!-- ④ noobj_conf_loss -->
+    <rect x="390" y="0" width="372" height="82" rx="7" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.2"/>
+    <rect x="400" y="10" width="88" height="20" rx="4" fill="#EA580C"/>
+    <text x="444" y="24" text-anchor="middle" class="mono badge-text" fill="#FFFFFF">λ_noobj=0.5</text>
+    <text x="498" y="24" class="sans card-title" fill="#9A3412">④ 无物体置信度 (noobj_conf)</text>
+    <text x="402" y="47" class="mono code" fill="#0F172A">Σ 𝟙<tspan baseline-shift="sub" font-size="8.5">ij</tspan><tspan baseline-shift="super" font-size="8.5">noobj</tspan> · ( C − 0 )²</text>
+    <text x="402" y="64" class="sans tiny" fill="#64748B">覆盖所有背景网格框 + 含物体网格中落选的预测框</text>
+    <text x="402" y="77" class="sans tiny" fill="#C2410C">乘 0.5 降权：防止大量背景网格把所有置信度压成 0</text>
+
+    <!-- ⑤ cls_loss -->
+    <rect x="390" y="92" width="372" height="68" rx="7" fill="#FAF5FF" stroke="#D8B4FE" stroke-width="1.2"/>
+    <rect x="400" y="102" width="66" height="20" rx="4" fill="#7C3AED"/>
+    <text x="433" y="116" text-anchor="middle" class="mono badge-text" fill="#FFFFFF">权重 = 1</text>
+    <text x="476" y="116" class="sans card-title" fill="#5B21B6">⑤ 网格分类损失 (cls_loss)</text>
+    <text x="402" y="139" class="mono code" fill="#0F172A">Σ 𝟙<tspan baseline-shift="sub" font-size="8.5">i</tspan><tspan baseline-shift="super" font-size="8.5">obj</tspan> · Σ<tspan baseline-shift="sub" font-size="8.5">c=0..19</tspan> ( p<tspan baseline-shift="sub" font-size="8.5">i</tspan>(c) − p̂<tspan baseline-shift="sub" font-size="8.5">i</tspan>(c) )²</text>
+    <text x="402" y="154" class="sans tiny" fill="#64748B">仅在含物体网格 (obj_mask=1) 上对 20 类计算平方误差</text>
+
+    <!-- 总损失公式条 -->
+    <rect x="390" y="170" width="372" height="50" rx="7" fill="#1E293B"/>
+    <text x="576" y="191" text-anchor="middle" class="mono badge-text" fill="#F8FAFC">Total Loss = (5·(①+②) + ③ + 0.5·④ + ⑤) / N</text>
+    <text x="576" y="209" text-anchor="middle" class="sans tiny" fill="#CBD5E1">纯端到端反向传播，无需 RPN 或多阶段交替训练</text>
+  </g>
+
+  <!-- ================= 区块 ④ (右下): 推理阶段解码与 NMS 后处理 ================= -->
+  <rect x="850" y="712" width="722" height="340" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="850" y="712" width="722" height="34" rx="12" fill="#FFF1F2"/>
+  <rect x="850" y="734" width="722" height="12" fill="#FFF1F2"/>
+  <line x1="850" y1="746" x2="1572" y2="746" stroke="#FECDD3" stroke-width="1"/>
+  <circle cx="872" cy="729" r="10" fill="#E11D48"/>
+  <text x="872" y="733" text-anchor="middle" class="sans badge-text" fill="#FFFFFF">4</text>
+  <text x="890" y="734" class="sans sec-title" fill="#9F1239">推理分支：类别打分、阈值过滤与 NMS 去重 (utils.py · decode + nms)</text>
+
+  <!-- 左半: 4 步流水线文字卡片 -->
+  <g transform="translate(870, 760)">
+    <!-- Step 1 -->
+    <rect x="0" y="0" width="372" height="62" rx="7" fill="#FFF5F5" stroke="#FDA4AF" stroke-width="1.2"/>
+    <text x="12" y="20" class="sans card-title" fill="#BE123C">Step 1 · 综合类别置信度打分 (98 个候选框)</text>
+    <text x="12" y="40" class="mono code" fill="#0F172A">score = P(Class_k | Obj) × C = P(Class_k) × IoU</text>
+    <text x="12" y="55" class="sans tiny">同时衡量“是该类的概率”与“框得准不准”</text>
+
+    <line x1="186" y1="62" x2="186" y2="76" stroke="#E11D48" stroke-width="1.6" marker-end="url(#arrowRose)"/>
+
+    <!-- Step 2 -->
+    <rect x="0" y="80" width="372" height="52" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="12" y="100" class="sans card-title" fill="#1E293B">Step 2 · 置信度阈值过滤 (score_thresh = 0.25)</text>
+    <text x="12" y="119" class="sans small">直接丢弃 score &lt; 0.25 的背景框 (如 demo.py: <tspan font-weight="700" fill="#E11D48">98 框 → 3 框</tspan>)</text>
+
+    <line x1="186" y1="132" x2="186" y2="146" stroke="#E11D48" stroke-width="1.6" marker-end="url(#arrowRose)"/>
+
+    <!-- Step 3 -->
+    <rect x="0" y="150" width="372" height="74" rx="7" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.3"/>
+    <text x="12" y="170" class="sans card-title" fill="#B45309">Step 3 · 按类别非极大值抑制 (NMS, IoU &gt; 0.5)</text>
+    <text x="12" y="189" class="sans small">1) 选同类别得分最高框 A 保留；</text>
+    <text x="12" y="204" class="sans small">2) 删除与 A 同类且 IoU &gt; 0.5 的重叠低分框；</text>
+    <text x="12" y="219" class="sans small">3) 循环直至候选队列清空，不同类别互不抑制。</text>
+
+    <line x1="186" y1="224" x2="186" y2="238" stroke="#16A34A" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+
+    <!-- Step 4 -->
+    <rect x="0" y="242" width="372" height="36" rx="7" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.3"/>
+    <text x="186" y="264" text-anchor="middle" class="mono badge-text" fill="#14532D">最终输出: [dog 0.874]  +  [car 0.810]</text>
+  </g>
+
+  <!-- 右半: NMS 可视化对比小图 (呼应 demo.py 的真实数字) -->
+  <g transform="translate(1262, 760)">
+    <rect x="0" y="0" width="290" height="278" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="145" y="21" text-anchor="middle" class="sans card-title" fill="#1E293B">NMS 效果示意 (对应 demo.py 实测)</text>
+
+    <!-- 上图: NMS 前 (3 框, 含 2 个重叠 dog 框) -->
+    <g transform="translate(20, 32)">
+      <text x="0" y="12" class="sans small" font-weight="700" fill="#BE123C">NMS 前 (相邻网格产生重复框)</text>
+      <rect x="0" y="18" width="250" height="96" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <!-- 框 1: dog 0.874 (绿实线) -->
+      <rect x="34" y="30" width="76" height="72" rx="3" fill="#DCFCE7" fill-opacity="0.35" stroke="#16A34A" stroke-width="2"/>
+      <rect x="34" y="20" width="66" height="14" rx="2" fill="#16A34A"/>
+      <text x="67" y="30" text-anchor="middle" class="mono pill-text">dog 0.874</text>
+      <!-- 框 2: dog 0.675 (红虚线，偏右重叠) -->
+      <rect x="52" y="34" width="78" height="68" rx="3" fill="#FEE2E2" fill-opacity="0.35" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4,2"/>
+      <rect x="86" y="96" width="66" height="14" rx="2" fill="#DC2626"/>
+      <text x="119" y="106" text-anchor="middle" class="mono pill-text">dog 0.675</text>
+      <!-- 框 3: car 0.810 (蓝实线) -->
+      <rect x="172" y="38" width="62" height="44" rx="3" fill="#DBEAFE" fill-opacity="0.35" stroke="#2563EB" stroke-width="2"/>
+      <rect x="172" y="25" width="62" height="14" rx="2" fill="#2563EB"/>
+      <text x="203" y="35" text-anchor="middle" class="mono pill-text">car 0.810</text>
+    </g>
+
+    <!-- 中间向下箭头 + IoU 判定徽章 -->
+    <line x1="145" y1="150" x2="145" y2="168" stroke="#E11D48" stroke-width="1.8" marker-end="url(#arrowRose)"/>
+    <rect x="156" y="148" width="122" height="19" rx="4" fill="#FEE2E2"/>
+    <text x="217" y="161" text-anchor="middle" class="mono tiny" fill="#B91C1C" font-weight="700">IoU = 0.58 &gt; 0.5 删!</text>
+
+    <!-- 下图: NMS 后 (仅留 2 框) -->
+    <g transform="translate(20, 170)">
+      <text x="0" y="12" class="sans small" font-weight="700" fill="#15803D">NMS 后 (精准保留每个目标最优框)</text>
+      <rect x="0" y="18" width="250" height="82" rx="5" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.4"/>
+      <!-- 保留 dog 0.874 -->
+      <rect x="34" y="28" width="76" height="62" rx="3" fill="#DCFCE7" fill-opacity="0.45" stroke="#16A34A" stroke-width="2.2"/>
+      <rect x="34" y="19" width="66" height="14" rx="2" fill="#16A34A"/>
+      <text x="67" y="29" text-anchor="middle" class="mono pill-text">dog 0.874</text>
+      <!-- 保留 car 0.810 -->
+      <rect x="172" y="34" width="62" height="42" rx="3" fill="#DBEAFE" fill-opacity="0.45" stroke="#2563EB" stroke-width="2.2"/>
+      <rect x="172" y="21" width="62" height="14" rx="2" fill="#2563EB"/>
+      <text x="203" y="31" text-anchor="middle" class="mono pill-text">car 0.810</text>
+    </g>
+  </g>
+</svg>
