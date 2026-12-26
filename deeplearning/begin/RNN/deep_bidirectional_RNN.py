@@ -1,5 +1,5 @@
 import torch
-import deeplearning.begiin.RNN.RNN as RNN
+import deeplearning.begin.RNN.RNN as RNN
 from torch import nn
 from d2l import torch as d2l
 import torch.nn.functional as F
